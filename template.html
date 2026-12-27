@@ -361,16 +361,14 @@
   @media print {
     @page { size: A4 landscape; margin: 0; }
     html, body { background: #fff !important; margin: 0; padding: 0; }
-    body * { visibility: hidden; }
-    #sheetModal, #sheetModal * { visibility: visible; }
-    #sheetModal .modal-header, #sheetModal .modal-body .sheet-controls { display: none !important; }
-    #sheetModal .modal-card { all: unset; }
-    #sheetModal .modal-body { all: unset; }
-    #sheetCanvasWrap {
-      all: unset; display: block;
+    /* 只显示 #__print_layer，其他全部隐藏 */
+    body > *:not(#__print_layer) { display: none !important; }
+    #__print_layer {
+      display: block !important;
+      position: static !important;
     }
-    #sheetCanvasWrap canvas {
-      display: block;
+    #__print_layer canvas {
+      display: block !important;
       width: 297mm !important;
       height: 210mm !important;
       border: none !important;
@@ -379,7 +377,7 @@
       page-break-after: always;
       break-after: page;
     }
-    #sheetCanvasWrap canvas:last-child {
+    #__print_layer canvas:last-child {
       page-break-after: auto; break-after: auto;
     }
   }
@@ -1272,6 +1270,9 @@ function drawSheet() {
 
   const wrap = $('#sheetCanvasWrap');
   wrap.innerHTML = '';
+  // 清理旧的下载链接
+  const oldPanel = document.getElementById('sheetDownloadLinks');
+  if (oldPanel) oldPanel.remove();
 
   const PER_PAGE = 15;
   const pages = Math.max(1, Math.ceil(selectedWords.length / PER_PAGE));
@@ -1428,29 +1429,50 @@ function init() {
   $('#dictateReplay').addEventListener('click', onDictateReplay);
   $('#sheetBtn').addEventListener('click', openSheet);
   $('#sheetRegen').addEventListener('click', drawSheet);
-  $('#sheetPrint').addEventListener('click', () => window.print());
-  $('#sheetDownload').addEventListener('click', async () => {
+  $('#sheetPrint').addEventListener('click', () => {
+    // clone wrap 到 body 顶层，脱离 modal 样式干扰
+    const old = document.getElementById('__print_layer');
+    if (old) old.remove();
+    const clone = $('#sheetCanvasWrap').cloneNode(true);
+    clone.id = '__print_layer';
+    document.body.appendChild(clone);
+    window.print();
+    // 打印对话框关闭后清理
+    setTimeout(() => clone.remove(), 300);
+  });
+  $('#sheetDownload').addEventListener('click', () => {
+    // 切换显示/隐藏下载链接区
+    let panel = document.getElementById('sheetDownloadLinks');
+    if (panel && panel.style.display !== 'none') {
+      panel.style.display = 'none';
+      return;
+    }
+    if (!panel) {
+      panel = document.createElement('div');
+      panel.id = 'sheetDownloadLinks';
+      panel.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px';
+      $('#sheetCanvasWrap').parentElement.appendChild(panel);
+    }
+    panel.innerHTML = '';
     const wrap = $('#sheetCanvasWrap');
     const cvs = $$('#sheetCanvasWrap canvas');
-    if (!cvs.length) return;
-    // 从 wrap.dataset 读取
     const dateStr = wrap.dataset.dateStr || '';
     const selectionInfo = {
       mode: wrap.dataset.mode || 'random',
       lessonTitles: (wrap.dataset.lessonTitles || '').split('||').filter(Boolean)
     };
     const totalPages = parseInt(wrap.dataset.totalPages || cvs.length, 10);
-    for (let i = 0; i < cvs.length; i++) {
-      const pageNum = parseInt(cvs[i].dataset.pageNum || String(i + 1), 10);
+    cvs.forEach((cv, i) => {
+      const pageNum = parseInt(cv.dataset.pageNum || String(i + 1), 10);
       const filename = buildDownloadFilename(dateStr, selectionInfo, pageNum, totalPages);
       const a = document.createElement('a');
-      a.href = cvs[i].toDataURL('image/png');
+      a.href = cv.toDataURL('image/png');
       a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      await new Promise(r => setTimeout(r, 150));
-    }
+      a.textContent = `⬇ 下载第${pageNum}页`;
+      a.style.cssText = 'display:inline-block;padding:6px 14px;background:var(--accent, #d93025);color:#fff;border-radius:4px;text-decoration:none;font-size:13px;margin:2px';
+      panel.appendChild(a);
+    });
+    panel.style.display = 'flex';
   });
   $('#tabNormal').addEventListener('click', () => setViewMode('normal'));
   $('#tabWrong').addEventListener('click', () => setViewMode('wrong'));
