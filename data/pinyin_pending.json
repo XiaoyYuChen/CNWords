@@ -1,0 +1,408 @@
+[
+  {
+    "word": "不信",
+    "auto": "bù xìn",
+    "current": "bù xìn",
+    "dict": "",
+    "readings": [
+      "不:bù/fǒu/fōu/fū/bú",
+      "信:xìn/shēn"
+    ],
+    "books": [
+      "cn-2-1"
+    ],
+    "reason": "含多音字且词典未返回拼音"
+  },
+  {
+    "word": "不该",
+    "auto": "bù gāi",
+    "current": "bù gāi",
+    "dict": "",
+    "readings": [
+      "不:bù/fǒu/fōu/fū/bú"
+    ],
+    "books": [
+      "cn-2-1"
+    ],
+    "reason": "含多音字且词典未返回拼音"
+  },
+  {
+    "word": "八角楼",
+    "auto": "bā jiǎo lóu",
+    "current": "bā jiǎo lóu",
+    "dict": "",
+    "readings": [
+      "八:bā/bá",
+      "角:jiǎo/jué/lù/gǔ"
+    ],
+    "books": [
+      "cn-2-1"
+    ],
+    "reason": "含多音字且词典未返回拼音"
+  },
+  {
+    "word": "冒雨",
+    "auto": "mào yǔ",
+    "current": "mào yǔ",
+    "dict": "",
+    "readings": [
+      "冒:mào/mò",
+      "雨:yǔ/yù"
+    ],
+    "books": [
+      "cn-3-1"
+    ],
+    "reason": "含多音字且词典未返回拼音"
+  },
+  {
+    "word": "勾住",
+    "auto": "gōu zhù",
+    "current": "gōu zhù",
+    "dict": "",
+    "readings": [
+      "勾:gōu/gòu"
+    ],
+    "books": [
+      "cn-3-1"
+    ],
+    "reason": "含多音字且词典未返回拼音"
+  },
+  {
+    "word": "大哭",
+    "auto": "dà kū",
+    "current": "dà kū",
+    "dict": "",
+    "readings": [
+      "大:dà/dài/tài"
+    ],
+    "books": [
+      "cn-2-1"
+    ],
+    "reason": "含多音字且词典未返回拼音"
+  },
+  {
+    "word": "好吗",
+    "auto": "hǎo ma",
+    "current": "hǎo ma",
+    "dict": "",
+    "readings": [
+      "好:hǎo/hào",
+      "吗:ma/má/mǎ"
+    ],
+    "books": [
+      "cn-2-1"
+    ],
+    "reason": "含多音字且词典未返回拼音"
+  },
+  {
+    "word": "好吧",
+    "auto": "hǎo ba",
+    "current": "hǎo ba",
+    "dict": "",
+    "readings": [
+      "好:hǎo/hào",
+      "吧:ba/bā/pā"
+    ],
+    "books": [
+      "cn-2-1"
+    ],
+    "reason": "含多音字且词典未返回拼音"
+  },
+  {
+    "word": "好呀",
+    "auto": "hǎo ya",
+    "current": "hǎo ya",
+    "dict": "",
+    "readings": [
+      "好:hǎo/hào",
+      "呀:ya/yā/xiā"
+    ],
+    "books": [
+      "cn-2-1"
+    ],
+    "reason": "含多音字且词典未返回拼音"
+  },
+  {
+    "word": "好呢",
+    "auto": "hǎo ne",
+    "current": "hǎo ne",
+    "dict": "",
+    "readings": [
+      "好:hǎo/hào",
+      "呢:ne/ní/nǐ/nī"
+    ],
+    "books": [
+      "cn-2-1"
+    ],
+    "reason": "含多音字且词典未返回拼音"
+  },
+  {
+    "word": "小猫",
+    "auto": "xiǎo māo",
+    "current": "xiǎo māo",
+    "dict": "",
+    "readings": [
+      "猫:māo/miáo/máo"
+    ],
+    "books": [
+      "cn-2-1"
+    ],
+    "reason": "含多音字且词典未返回拼音"
+  },
+  {
+    "word": "尖刺",
+    "auto": "jiān cì",
+    "current": "jiān cì",
+    "dict": "",
+    "readings": [
+      "刺:cì/cī/qì"
+    ],
+    "books": [
+      "cn-3-1"
+    ],
+    "reason": "含多音字且词典未返回拼音"
+  },
+  {
+    "word": "很好",
+    "auto": "hěn hǎo",
+    "current": "hěn hǎo",
+    "dict": "",
+    "readings": [
+      "好:hǎo/hào"
+    ],
+    "books": [
+      "cn-2-1"
+    ],
+    "reason": "含多音字且词典未返回拼音"
+  },
+  {
+    "word": "您好",
+    "auto": "nín hǎo",
+    "current": "nín hǎo",
+    "dict": "",
+    "readings": [
+      "好:hǎo/hào"
+    ],
+    "books": [
+      "cn-2-1"
+    ],
+    "reason": "含多音字且词典未返回拼音"
+  },
+  {
+    "word": "挡住",
+    "auto": "dǎng zhù",
+    "current": "dǎng zhù",
+    "dict": "",
+    "readings": [
+      "挡:dǎng/dàng"
+    ],
+    "books": [
+      "cn-3-1"
+    ],
+    "reason": "含多音字且词典未返回拼音"
+  },
+  {
+    "word": "搭船",
+    "auto": "dā chuán",
+    "current": "dā chuán",
+    "dict": "",
+    "readings": [
+      "搭:dā/tà"
+    ],
+    "books": [
+      "cn-3-1"
+    ],
+    "reason": "含多音字且词典未返回拼音"
+  },
+  {
+    "word": "星星之火",
+    "auto": "xīng xīng zhī huǒ",
+    "current": "xīng xīng zhī huǒ",
+    "dict": "",
+    "readings": [
+      "之:zhī/zhū/zhì",
+      "火:huǒ/huō"
+    ],
+    "books": [
+      "cn-2-1"
+    ],
+    "reason": "含多音字且词典未返回拼音"
+  },
+  {
+    "word": "校内",
+    "auto": "xiào nèi",
+    "current": "xiào nèi",
+    "dict": "",
+    "readings": [
+      "校:xiào/jiào/jiǎo/qiāo",
+      "内:nèi/nà/ruì"
+    ],
+    "books": [
+      "cn-2-2"
+    ],
+    "reason": "含多音字且词典未返回拼音"
+  },
+  {
+    "word": "油亮亮",
+    "auto": "yóu liàng liàng",
+    "current": "yóu liàng liàng",
+    "dict": "",
+    "readings": [
+      "油:yóu/yòu",
+      "亮:liàng/liáng",
+      "亮:liàng/liáng"
+    ],
+    "books": [
+      "cn-3-1"
+    ],
+    "reason": "含多音字且词典未返回拼音"
+  },
+  {
+    "word": "浅绿",
+    "auto": "qiǎn lǜ",
+    "current": "qiǎn lǜ",
+    "dict": "",
+    "readings": [
+      "浅:qiǎn/jiān",
+      "绿:lǜ/lù"
+    ],
+    "books": [
+      "cn-3-1"
+    ],
+    "reason": "含多音字且词典未返回拼音"
+  },
+  {
+    "word": "真好",
+    "auto": "zhēn hǎo",
+    "current": "zhēn hǎo",
+    "dict": "",
+    "readings": [
+      "好:hǎo/hào"
+    ],
+    "books": [
+      "cn-2-1"
+    ],
+    "reason": "含多音字且词典未返回拼音"
+  },
+  {
+    "word": "穿衣",
+    "auto": "chuān yī",
+    "current": "chuān yī",
+    "dict": "",
+    "readings": [
+      "穿:chuān/chuàn/yuān",
+      "衣:yī/yì"
+    ],
+    "books": [
+      "cn-2-1"
+    ],
+    "reason": "含多音字且词典未返回拼音"
+  },
+  {
+    "word": "群鸟",
+    "auto": "qún niǎo",
+    "current": "qún niǎo",
+    "dict": "",
+    "readings": [
+      "鸟:niǎo/diǎo"
+    ],
+    "books": [
+      "cn-2-1"
+    ],
+    "reason": "含多音字且词典未返回拼音"
+  },
+  {
+    "word": "踩雷",
+    "auto": "cǎi léi",
+    "current": "cǎi léi",
+    "dict": "",
+    "readings": [
+      "踩:cǎi/kuí",
+      "雷:léi/lèi"
+    ],
+    "books": [
+      "cn-3-1"
+    ],
+    "reason": "含多音字且词典未返回拼音"
+  },
+  {
+    "word": "金光闪闪",
+    "auto": "jīn guāng shǎn shǎn",
+    "current": "jīn guāng shǎn shǎn",
+    "dict": "",
+    "readings": [
+      "金:jīn/jìn",
+      "光:guāng/guàng"
+    ],
+    "books": [
+      "cn-2-1"
+    ],
+    "reason": "含多音字且词典未返回拼音"
+  },
+  {
+    "word": "铅笔盒",
+    "auto": "qiān bǐ hé",
+    "current": "qiān bǐ hé",
+    "dict": "",
+    "readings": [
+      "铅:qiān/yán",
+      "盒:hé/ān"
+    ],
+    "books": [
+      "cn-2-2"
+    ],
+    "reason": "含多音字且词典未返回拼音"
+  },
+  {
+    "word": "银光闪闪",
+    "auto": "yín guāng shǎn shǎn",
+    "current": "yín guāng shǎn shǎn",
+    "dict": "",
+    "readings": [
+      "光:guāng/guàng"
+    ],
+    "books": [
+      "cn-3-1"
+    ],
+    "reason": "含多音字且词典未返回拼音"
+  },
+  {
+    "word": "雨珠",
+    "auto": "yǔ zhū",
+    "current": "yǔ zhū",
+    "dict": "",
+    "readings": [
+      "雨:yǔ/yù"
+    ],
+    "books": [
+      "cn-3-1"
+    ],
+    "reason": "含多音字且词典未返回拼音"
+  },
+  {
+    "word": "飞鸟",
+    "auto": "fēi niǎo",
+    "current": "fēi niǎo",
+    "dict": "",
+    "readings": [
+      "鸟:niǎo/diǎo"
+    ],
+    "books": [
+      "cn-2-1"
+    ],
+    "reason": "含多音字且词典未返回拼音"
+  },
+  {
+    "word": "鸡肉",
+    "auto": "jī ròu",
+    "current": "jī ròu",
+    "dict": "",
+    "readings": [
+      "肉:ròu/rù"
+    ],
+    "books": [
+      "cn-2-2"
+    ],
+    "reason": "含多音字且词典未返回拼音"
+  }
+]
