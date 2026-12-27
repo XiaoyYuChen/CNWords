@@ -370,9 +370,14 @@
       all: unset; display: block;
     }
     #sheetCanvasWrap canvas {
-      position: absolute; left: 0; top: 0;
-      width: 100vw !important; height: auto !important;
-      border: none; margin: 0; page-break-after: always; break-after: page;
+      display: block;
+      width: 297mm !important;
+      height: 210mm !important;
+      border: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      page-break-after: always;
+      break-after: page;
     }
     #sheetCanvasWrap canvas:last-child {
       page-break-after: auto; break-after: auto;
@@ -997,7 +1002,40 @@ function openSheet() {
 }
 function pad(n) { return String(n).padStart(2, '0'); }
 
-function drawOneSheet(words, pageIdx) {
+/**
+ * 根据选中词和 lessonState 判断是「整课」还是「随机」选择
+ * 返回 { mode: 'lesson'|'random', lessonTitles: [..] }
+ */
+function detectSelectionMode(book, selectedWords) {
+  if (!selectedWords.length) return { mode: 'random', lessonTitles: [] };
+
+  // 收集选中词覆盖的所有 lesson id
+  const lessonIds = [...new Set(selectedWords.map(w => w.lesson))];
+
+  // 检查每个 lesson 是否全部选中
+  const fullySelectedLessons = [];
+  const partialLessons = [];
+  for (const lid of lessonIds) {
+    const lessonTotal = book.words.filter(w => w.lesson === lid).length;
+    const selectedInLesson = selectedWords.filter(w => w.lesson === lid).length;
+    if (selectedInLesson === lessonTotal && lessonTotal > 0) {
+      fullySelectedLessons.push(lid);
+    } else {
+      partialLessons.push(lid);
+    }
+  }
+
+  if (fullySelectedLessons.length > 0 && partialLessons.length === 0) {
+    // 全部是整课选择
+    const titleMap = {};
+    book.units.forEach(u => u.lessons.forEach(l => { titleMap[l.id] = l.title; }));
+    const titles = fullySelectedLessons.map(id => titleMap[id] || id);
+    return { mode: 'lesson', lessonTitles: titles };
+  }
+  return { mode: 'random', lessonTitles: [] };
+}
+
+function drawOneSheet(words, headerLabel, pageNum, totalPages, pageIdx) {
   const W = 1754, H = 1240; // A4 横向 @ 96dpi
   const DPR = 2;
   const canvas = document.createElement('canvas');
@@ -1012,14 +1050,10 @@ function drawOneSheet(words, pageIdx) {
 
   // 艾宾浩斯间隔
   const intervals = [1, 2, 4, 7, 15, 30];
-  const today = new Date();
-  const colDates = intervals.map(d => {
-    const dt = new Date(today.getTime() + d * 86400000);
-    return `${pad(dt.getMonth()+1)}月${pad(dt.getDate())}日`;
-  });
 
   const pagePad = 70;
-  const tableTop = pagePad;
+  const titleAreaH = 56;  // 标题区域高度
+  const tableTop = pagePad + titleAreaH;
   const headerRowH = 50;
   const numRows = 15;
   const tableBottom = H - pagePad;
@@ -1030,6 +1064,15 @@ function drawOneSheet(words, pageIdx) {
   const pinyinColW = 220;
   const colW = (tableW - pinyinColW) / intervals.length;
   const rowH = (tableH - headerRowH) / numRows;
+
+  // === 左上角标题 ===
+  if (headerLabel) {
+    ctx.fillStyle = '#2f3329';
+    ctx.font = 'bold 22px "Noto Serif SC", STSong, serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText(headerLabel, pagePad, pagePad + 30);
+  }
 
   // === 表头 ===
   ctx.fillStyle = '#eef4ec';
@@ -1046,6 +1089,11 @@ function drawOneSheet(words, pageIdx) {
   ctx.fillText('拼音', tableLeft + pinyinColW / 2, tableTop + headerRowH / 2 + 6);
 
   // 6 个日期
+  const today = new Date();
+  const colDates = intervals.map(d => {
+    const dt = new Date(today.getTime() + d * 86400000);
+    return `${pad(dt.getMonth()+1)}月${pad(dt.getDate())}日`;
+  });
   ctx.fillStyle = '#2f3329';
   ctx.font = 'bold 17px "Noto Serif SC", STSong, serif';
   colDates.forEach((d, i) => {
@@ -1092,7 +1140,7 @@ function drawOneSheet(words, pageIdx) {
   ctx.lineWidth = 1.2;
   ctx.strokeRect(tableLeft, tableTop, tableW, tableH);
 
-  // === 拼音（只有拼音列有内容，其余列是空白格子让用户手写）===
+  // === 拼音 ===
   for (let r = 0; r < numRows; r++) {
     const rowTop = tableTop + headerRowH + rowH * r;
     const rowMid = rowTop + rowH / 2;
@@ -1114,6 +1162,26 @@ function drawOneSheet(words, pageIdx) {
   return canvas;
 }
 
+function buildSheetLabel(dateStr, selectionInfo, pageNum, totalPages) {
+  const pagePart = totalPages > 1 ? `  第${pageNum}页` : '';
+  if (selectionInfo.mode === 'lesson') {
+    // 整课模式：课程名+日期+页码
+    const lessonStr = selectionInfo.lessonTitles.join(' / ');
+    return `${lessonStr}  ${dateStr}${pagePart}`;
+  }
+  // 随机模式：日期+页码
+  return `${dateStr}${pagePart}`;
+}
+
+function buildDownloadFilename(dateStr, selectionInfo, pageNum, totalPages) {
+  const pagePart = totalPages > 1 ? `_第${pageNum}页` : '';
+  if (selectionInfo.mode === 'lesson') {
+    const safeName = selectionInfo.lessonTitles.join('+').replace(/[\\/:*?"<>|]/g, '');
+    return `默写纸_${safeName}_${dateStr.replace(/\//g, '')}${pagePart}.png`;
+  }
+  return `默写纸_${dateStr.replace(/\//g, '')}${pagePart}.png`;
+}
+
 function drawSheet() {
   if (!state.currentBookId) return;
   const book = CN.books[state.currentBookId];
@@ -1126,15 +1194,31 @@ function drawSheet() {
   const PER_PAGE = 15;
   const pages = Math.max(1, Math.ceil(selectedWords.length / PER_PAGE));
 
+  const today = new Date();
+  const dateStr = `${today.getFullYear()}/${pad(today.getMonth()+1)}/${pad(today.getDate())}`;
+  const selectionInfo = detectSelectionMode(book, selectedWords);
+
+  // 把 selectionInfo 存到 wrap.dataset 供下载按钮用
+  wrap.dataset.dateStr = dateStr;
+  wrap.dataset.mode = selectionInfo.mode;
+  wrap.dataset.lessonTitles = selectionInfo.lessonTitles.join('||');
+  wrap.dataset.totalPages = pages;
+
   for (let p = 0; p < pages; p++) {
     const slice = selectedWords.slice(p * PER_PAGE, p * PER_PAGE + PER_PAGE);
-    // 用空词填充到 15 行
     while (slice.length < PER_PAGE) slice.push(null);
-    const cv = drawOneSheet(slice, p);
+
+    const pageNum = p + 1;
+    const headerLabel = buildSheetLabel(dateStr, selectionInfo, pageNum, pages);
+    const cv = drawOneSheet(slice, headerLabel, pageNum, pages, p);
+    cv.dataset.pageNum = pageNum;
     wrap.appendChild(cv);
   }
 
-  $('#sheetInfo').textContent = `共 ${pages} 页 · ${selectedWords.length} 词`;
+  const modeText = selectionInfo.mode === 'lesson'
+    ? `整课：${selectionInfo.lessonTitles.join(' / ')}`
+    : '随机选择';
+  $('#sheetInfo').textContent = `${modeText} · 共 ${pages} 页 · ${selectedWords.length} 词`;
 }
 
 // ========== 词语详情 ==========
@@ -1248,17 +1332,25 @@ function init() {
   $('#sheetRegen').addEventListener('click', drawSheet);
   $('#sheetPrint').addEventListener('click', () => window.print());
   $('#sheetDownload').addEventListener('click', async () => {
+    const wrap = $('#sheetCanvasWrap');
     const cvs = $$('#sheetCanvasWrap canvas');
     if (!cvs.length) return;
-    // 循环下载，给每个文件加序号
+    // 从 wrap.dataset 读取
+    const dateStr = wrap.dataset.dateStr || '';
+    const selectionInfo = {
+      mode: wrap.dataset.mode || 'random',
+      lessonTitles: (wrap.dataset.lessonTitles || '').split('||').filter(Boolean)
+    };
+    const totalPages = parseInt(wrap.dataset.totalPages || cvs.length, 10);
     for (let i = 0; i < cvs.length; i++) {
+      const pageNum = parseInt(cvs[i].dataset.pageNum || String(i + 1), 10);
+      const filename = buildDownloadFilename(dateStr, selectionInfo, pageNum, totalPages);
       const a = document.createElement('a');
       a.href = cvs[i].toDataURL('image/png');
-      a.download = cvs.length > 1 ? `默写纸_第${i+1}页.png` : '默写纸.png';
+      a.download = filename;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      // 间隔避免浏览器拦截连续下载
       await new Promise(r => setTimeout(r, 150));
     }
   });
