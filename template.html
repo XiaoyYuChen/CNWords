@@ -1430,15 +1430,29 @@ function init() {
   $('#sheetBtn').addEventListener('click', openSheet);
   $('#sheetRegen').addEventListener('click', drawSheet);
   $('#sheetPrint').addEventListener('click', () => {
-    // clone wrap 到 body 顶层，脱离 modal 样式干扰
     const old = document.getElementById('__print_layer');
     if (old) old.remove();
-    const clone = $('#sheetCanvasWrap').cloneNode(true);
-    clone.id = '__print_layer';
-    document.body.appendChild(clone);
-    window.print();
-    // 打印对话框关闭后清理
-    setTimeout(() => clone.remove(), 300);
+    const layer = document.createElement('div');
+    layer.id = '__print_layer';
+    // 逐个复制 canvas（cloneNode 不会复制像素！）
+    $$('#sheetCanvasWrap canvas').forEach(src => {
+      const dst = document.createElement('canvas');
+      dst.width = src.width;
+      dst.height = src.height;
+      dst.style.width = src.style.width;
+      dst.style.height = src.style.height;
+      dst.dataset.pageNum = src.dataset.pageNum;
+      dst.getContext('2d').drawImage(src, 0, 0);
+      layer.appendChild(dst);
+    });
+    document.body.appendChild(layer);
+    // 必须等一帧让浏览器渲染完再 print
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        window.print();
+        setTimeout(() => layer.remove(), 500);
+      });
+    });
   });
   $('#sheetDownload').addEventListener('click', () => {
     // 切换显示/隐藏下载链接区
