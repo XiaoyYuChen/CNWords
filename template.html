@@ -754,6 +754,31 @@ function renderWords() {
           <div class="word-grid">${arr.map(wrongChipHTML).join('')}</div></div>`;
       }).join('');
     container.innerHTML = `<div class="word-list">${html}</div>`;
+
+    // ⬇️ 也绑定 chip 点击事件（选/详情/朗读/移除）
+    $$('.word-chip', container).forEach(chip => {
+      const key = chip.dataset.key;
+      chip.addEventListener('click', e => {
+        e.stopPropagation();
+        toggleSelected(key);
+      });
+      chip.addEventListener('dblclick', e => {
+        e.stopPropagation();
+        openDetail(key);
+      });
+      $$('.actions .act', chip).forEach(s => s.addEventListener('click', e => {
+        e.stopPropagation();
+        if (s.classList.contains('play')) playWord(s.dataset.w);
+        else if (s.classList.contains('wrong')) openDetail(s.dataset.key);
+        else if (s.classList.contains('remove')) {
+          const wb = loadWrong(); delete wb[chip.dataset.key]; saveWrong(wb); updateWrongCount();
+          // 移除时同时取消选中
+          state.selected.delete(chip.dataset.key);
+          renderWords(); updateDock(); toast('已从错题本移除');
+        }
+      }));
+    });
+
     $('#stats').textContent = `错题本共 ${items.length} 词`;
     return;
   }
@@ -879,6 +904,7 @@ function wordChipHTML(w) {
 }
 // 错题本视图专用 chip
 function wrongChipHTML(w) {
+  const selected = state.selected.has(w.key) ? ' selected' : '';
   const supp = w.supp ? ' supp' : '';
   const pinyinArr = splitPinyin(w.py, w.w);
   const chars = [...w.w];
@@ -889,7 +915,7 @@ function wrongChipHTML(w) {
     const py = pinyinArr[i] || '';
     return `<div class="zi${ziClass}"><div class="sline"><span class="pinyin">${py}</span></div><div class="tian"><span class="char">${c}</span></div></div>`;
   }).join('');
-  return `<div class="word-chip${supp}" data-key="${w.key}" data-units="${units}">
+  return `<div class="word-chip${selected}${supp}" data-key="${w.key}" data-units="${units}">
     <div class="cells">${cellsHTML}</div>
     <div class="actions">
       <span class="act play" data-w="${w.w}" title="朗读"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span>
@@ -902,6 +928,25 @@ function toggleSelected(key) {
   if (state.selected.has(key)) state.selected.delete(key);
   else state.selected.set(key, state.selected.size);
   renderWords(); updateDock();
+}
+
+/** 跨册查找词语 —— 返回 { bookId, book, word } 或 null */
+function lookupWordAnyBook(key) {
+  for (const bid of Object.keys(CN.books)) {
+    const book = CN.books[bid];
+    const word = book.words.find(w => w.key === key);
+    if (word) return { bookId: bid, book, word };
+  }
+  return null;
+}
+/** 从 state.selected 取词（跨册） */
+function getSelectedWordsAllBooks() {
+  const result = [];
+  for (const k of state.selected.keys()) {
+    const found = lookupWordAnyBook(k);
+    if (found) result.push(found);
+  }
+  return result;
 }
 
 // ========== Dock ==========
@@ -929,9 +974,7 @@ function startDictate() {
   runDictate();
 }
 async function runDictate() {
-  if (!state.currentBookId) return;
-  const book = CN.books[state.currentBookId];
-  const snapshot = [...state.selected.keys()].map(k => book.words.find(w => w.key === k)).filter(Boolean);
+  const snapshot = getSelectedWordsAllBooks().map(x => x.word);
   if (snapshot.length === 0) { toast('没有可听写的词'); return; }
   state._dictateCancel = false;
   const gapMs = Math.max(300, state.dictGapSec * 1000);
@@ -1003,33 +1046,38 @@ function openSheet() {
 function pad(n) { return String(n).padStart(2, '0'); }
 
 /**
- * 根据选中词和 lessonState 判断是「整课」还是「随机」选择
- * 返回 { mode: 'lesson'|'random', lessonTitles: [..] }
+ * 根据跨册选中词判断是「整课」还是「随机」选择
+ * @param {Array<{bookId:string,book:object,word:object}>} items
+ * @returns {{ mode: 'lesson'|'random', lessonTitles: string[] }}
  */
-function detectSelectionMode(book, selectedWords) {
-  if (!selectedWords.length) return { mode: 'random', lessonTitles: [] };
+function detectSelectionMode(items) {
+  if (!items.length) return { mode: 'random', lessonTitles: [] };
 
-  // 收集选中词覆盖的所有 lesson id
-  const lessonIds = [...new Set(selectedWords.map(w => w.lesson))];
-
-  // 检查每个 lesson 是否全部选中
-  const fullySelectedLessons = [];
-  const partialLessons = [];
-  for (const lid of lessonIds) {
-    const lessonTotal = book.words.filter(w => w.lesson === lid).length;
-    const selectedInLesson = selectedWords.filter(w => w.lesson === lid).length;
-    if (selectedInLesson === lessonTotal && lessonTotal > 0) {
-      fullySelectedLessons.push(lid);
-    } else {
-      partialLessons.push(lid);
+  // 按 (bookId, lessonId) 分组
+  const lessonGroups = {};  // `${bookId}::${lid}` -> { book, lessonId, selectedCount, totalCount, lessonTitle }
+  for (const { book, bookId, word } of items) {
+    const lid = word.lesson;
+    if (!lid) continue;  // 错题本存的词可能缺 lesson
+    const key = `${bookId}::${lid}`;
+    if (!lessonGroups[key]) {
+      const lesson = book.units.flatMap(u => u.lessons).find(l => l.id === lid);
+      const lessonTotal = book.words.filter(w => w.lesson === lid).length;
+      lessonGroups[key] = {
+        bookId, book, lessonId: lid,
+        title: lesson ? lesson.title : lid,
+        total: lessonTotal, selected: 0,
+      };
     }
+    lessonGroups[key].selected++;
   }
 
-  if (fullySelectedLessons.length > 0 && partialLessons.length === 0) {
-    // 全部是整课选择
-    const titleMap = {};
-    book.units.forEach(u => u.lessons.forEach(l => { titleMap[l.id] = l.title; }));
-    const titles = fullySelectedLessons.map(id => titleMap[id] || id);
+  const entries = Object.values(lessonGroups);
+  if (!entries.length) return { mode: 'random', lessonTitles: [] };
+
+  const allFull = entries.every(g => g.selected === g.total && g.total > 0);
+  if (allFull) {
+    // 全部是整课 → 返回所有课程标题
+    const titles = entries.map(g => g.title);
     return { mode: 'lesson', lessonTitles: titles };
   }
   return { mode: 'random', lessonTitles: [] };
@@ -1183,10 +1231,10 @@ function buildDownloadFilename(dateStr, selectionInfo, pageNum, totalPages) {
 }
 
 function drawSheet() {
-  if (!state.currentBookId) return;
-  const book = CN.books[state.currentBookId];
-  const selectedWords = [...state.selected.keys()]
-    .map(k => book.words.find(w => w.key === k)).filter(Boolean);
+  const items = getSelectedWordsAllBooks();
+  const selectedWords = items.map(x => x.word);
+
+  if (!selectedWords.length) { toast('请先选词'); return; }
 
   const wrap = $('#sheetCanvasWrap');
   wrap.innerHTML = '';
@@ -1196,7 +1244,7 @@ function drawSheet() {
 
   const today = new Date();
   const dateStr = `${today.getFullYear()}/${pad(today.getMonth()+1)}/${pad(today.getDate())}`;
-  const selectionInfo = detectSelectionMode(book, selectedWords);
+  const selectionInfo = detectSelectionMode(items);
 
   // 把 selectionInfo 存到 wrap.dataset 供下载按钮用
   wrap.dataset.dateStr = dateStr;
@@ -1223,10 +1271,10 @@ function drawSheet() {
 
 // ========== 词语详情 ==========
 function openDetail(key) {
-  if (!state.currentBookId) return;
-  const book = CN.books[state.currentBookId];
-  const w = book.words.find(x => x.key === key);
-  if (!w) return;
+  const found = lookupWordAnyBook(key);
+  if (!found) return;
+  const book = found.book;
+  const w = found.word;
   const detail = CN.details[w.w] || {};
   const body = $('#detailBody');
   const wrong = isWrong(w.key);
