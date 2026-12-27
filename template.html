@@ -428,6 +428,7 @@
 <footer id="dock">
   <div>已选 <b id="selectedCount">0</b> 词 <button id="clearSel" style="margin-left:8px;padding:2px 8px;font-size:12px">清空</button></div>
   <div class="dock-actions">
+    <button id="addWrongBtn" disabled>⭐ 加入错题本</button>
     <button id="dictateBtn" disabled>开始听写</button>
     <button id="sheetBtn" disabled>生成默写纸</button>
   </div>
@@ -987,6 +988,7 @@ function updateDock() {
   $('#selectedCount').textContent = n;
   $('#dictateBtn').disabled = n === 0;
   $('#sheetBtn').disabled = n === 0;
+  $('#addWrongBtn').disabled = n === 0;
 }
 
 // ========== 听写 ==========
@@ -1405,6 +1407,22 @@ function init() {
   // 事件绑定
   $('#gradeSelect').addEventListener('change', onGradeChange);
   $('#dictateBtn').addEventListener('click', openDictate);
+  $('#addWrongBtn').addEventListener('click', () => {
+    const items = getSelectedWordsAllBooks();
+    if (!items.length) { toast('请先选词'); return; }
+    const wb = loadWrong();
+    let added = 0, skipped = 0;
+    items.forEach(({ bookId, word }) => {
+      if (wb[word.key]) { skipped++; return; }
+      wb[word.key] = { bookId, w: word.w, py: word.py, supp: !!word.supp, addedAt: Date.now() };
+      added++;
+    });
+    saveWrong(wb);
+    updateWrongCount();
+    renderWords();
+    if (added > 0) toast(`已加入错题本 ${added} 词${skipped > 0 ? `（${skipped} 词已存在，跳过）` : ''}`);
+    else toast('这些词已全部在错题本里了');
+  });
   $('#dStart').addEventListener('click', startDictate);
   $('#dictateStop').addEventListener('click', stopDictate);
   $('#dictateReplay').addEventListener('click', onDictateReplay);
