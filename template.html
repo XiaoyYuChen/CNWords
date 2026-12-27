@@ -6,17 +6,18 @@
 <title>小学语文听词</title>
 <style>
   :root {
-    --bg: #faf6ee;
-    --bg-2: #f3ecd9;
-    --card: #fffdf7;
+    /* 护眼主题：柔和豆绿底色 */
+    --bg: #eef4ec;
+    --bg-2: #dde8da;
+    --card: #f8faf6;
     --ink: #2a2a2a;
-    --muted: #8a8276;
-    --border: #e8e0d0;
+    --muted: #6f7c6a;
+    --border: #cdd9c7;
     --accent: #d93025;
     --accent-2: #b0221a;
     --supp: #d93025;
     --ok: #2e7d32;
-    --shadow: 0 2px 8px rgba(60,50,30,.08);
+    --shadow: 0 2px 8px rgba(40,60,30,.08);
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink);
@@ -114,6 +115,11 @@
     margin-bottom: 10px; color: var(--ink); display: flex; align-items: center; gap: 8px;
   }
   .lesson-group .lg-title .lg-count { color: var(--muted); font-weight: normal; font-size: 12px; }
+  .lesson-group .lg-title .lg-check {
+    margin-left: auto; accent-color: var(--accent);
+    cursor: pointer; display: flex; align-items: center; gap: 4px;
+    font-size: 12px; color: var(--muted); font-weight: normal;
+  }
 
   .word-grid { display: flex; flex-wrap: wrap; gap: 8px 10px; }
 
@@ -129,68 +135,80 @@
   .word-chip:hover { border-color: #c9b88a; box-shadow: var(--shadow); }
   .word-chip.selected { border-color: var(--accent); background: #fff5f2; box-shadow: 0 0 0 2px rgba(217,48,37,.15); }
   .word-chip .cells {
-    display: inline-flex; width: 64px;   /* 固定宽度 = 2字词宽度，3/4字词自动等分 */
-    border: 1px solid #333; background: #fff; box-sizing: border-box;
-  }
-
-  /* 单个字容器：flex:1 等分宽度 */
-  .zi { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-
-  /* 四线三格：跟随格子宽度 */
-  .sline {
-    width: 100%; height: 18px; position: relative;
-    border-top: 1px solid #aaa;
-    border-bottom: 1px dashed #bbb;
+    display: inline-flex;
+    background: #fff;
+    border-top: none;
+    border-left: 1px solid #7c8c76;       /* 柔和绿灰实线 */
+    border-right: none;
+    border-bottom: none;
     box-sizing: border-box;
   }
+
+  /* 单个字容器：默认每字 32px（2字词 = 64px） */
+  .zi { display: flex; flex-direction: column; width: 32px; }
+
+  /* 3字词、4字词：cells 固定 128px = 2个2字词宽度，内部 zi flex 等分 */
+  .word-chip[data-units="2"] .cells { width: 128px; }
+  .word-chip[data-units="2"] .zi { flex: 1; width: auto; min-width: 0; }
+
+  /* 四线三格：每格都有顶边（拼出整行顶部）+ 右边（拼出格子间竖线）+ 底边（和 tian 分隔）*/
+  .sline {
+    width: 100%; height: 20px; position: relative;
+    border-top: 1px solid #7c8c76;
+    border-left: none;
+    border-right: 1px solid #7c8c76;
+    border-bottom: 1px solid #7c8c76;
+    box-sizing: border-box;
+  }
+  /* 最后一格的 sline 右边 = 整个 cells 右侧外框 */
+  .zi:last-child .sline { border-right: 1px solid #7c8c76; }
   .sline::before {
     content: ''; position: absolute; left: 0; right: 0;
-    top: 33.3%; border-top: 1px dashed #bbb;
+    top: 33.3%; border-top: 1px dashed #b6c2af; z-index: 0; pointer-events: none;
   }
   .sline::after {
     content: ''; position: absolute; left: 0; right: 0;
-    top: 66.6%; border-top: 1px dashed #bbb;
+    top: 66.6%; border-top: 1px dashed #b6c2af; z-index: 0; pointer-events: none;
   }
   .sline .pinyin {
-    position: absolute; left: 0; right: 0;
+    position: absolute; left: 0; right: 0; z-index: 1;
     top: 33.3%;
-    transform: translateY(-2px);
+    transform: translateY(-1px);
     text-align: center;
-    font-size: 10.5px;
+    font-size: 12px;
     font-family: Arial, "Noto Sans", sans-serif;
     color: var(--ink); line-height: 1;
-    /* 拼音太窄时缩小字号 */
   }
 
-  /* 田字格：跟随格子高度，内部画虚线十字。外框由 .cells 统一提供 */
+  /* 田字格：单行横排 */
   .tian {
-    width: 100%; height: 32px; position: relative;
-    border-right: 1px dashed #d6c9a8;
-    border-bottom: 1px dashed #d6c9a8;
+    width: 100%; height: 36px; position: relative;
+    border-left: none;
+    border-right: 1px solid #7c8c76;
+    border-bottom: 1px solid #7c8c76;
     background: #fff; box-sizing: border-box;
   }
-  .tian:last-child { border-right: none; }
+  .zi:last-child .tian { border-right: 1px solid #7c8c76; }
   .tian::before {
     content: ''; position: absolute; left: 0; right: 0; top: 50%;
-    border-top: 1px dashed #d6c9a8;
+    border-top: 1px dashed #b6c2af; z-index: 0; pointer-events: none;
   }
   .tian::after {
     content: ''; position: absolute; top: 0; bottom: 0; left: 50%;
-    border-left: 1px dashed #d6c9a8;
+    border-left: 1px dashed #b6c2af; z-index: 0; pointer-events: none;
   }
   .tian .char {
-    position: absolute; inset: 0;
+    position: absolute; inset: 0; z-index: 1;
     display: flex; align-items: center; justify-content: center;
-    font-size: 21px; font-weight: 600;
+    font-size: 24px; font-weight: 600;
     font-family: "STKaiti","KaiTi","楷体","STSong","SimSun",serif;
-    color: #222;
+    color: #2f3329;    /* 字色从纯黑 #222 调淡到豆绿深灰，和护眼主题更搭 */
   }
   .word-chip.supp .tian .char { color: var(--supp); }
 
-  /* 拼音根据格子宽度自适应 */
-  .zi.narrow .sline .pinyin { font-size: 9px; }
-  .zi.xnarrow .sline .pinyin { font-size: 8px; letter-spacing: -0.5px; }
-  .zi.xnarrow .tian .char { font-size: 14px; }
+  /* 隐藏拼音 */
+  body.no-pinyin .sline { display: none; }
+  body.no-pinyin .tian { border-top: 1px solid #7c8c76; }
 
   /* 操作按钮行 */
   .word-chip .actions {
@@ -200,6 +218,8 @@
   .word-chip .actions .act {
     padding: 1px 4px; border-radius: 3px;
     cursor: pointer; transition: all .1s;
+    color: var(--muted);    /* 明确颜色，lucide SVG currentColor 才能继承到 */
+    display: inline-flex; align-items: center;
   }
   .word-chip .actions .act:hover { background: var(--bg-2); color: var(--accent); }
 
@@ -281,12 +301,16 @@
   .dictate-progress .play-btn { font-size: 18px; padding: 10px 24px; margin-top: 20px; }
 
   /* Sheet modal */
-  #sheetCanvas {
-    max-width: 100%; display: block; margin: 0 auto;
+  #sheetCanvasWrap {
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+  }
+  #sheetCanvasWrap canvas {
+    max-width: 100%; height: auto; display: block;
     border: 1px solid var(--border); background: #fff;
   }
   .sheet-controls {
     display: flex; gap: 8px; justify-content: center; margin-bottom: 10px; flex-wrap: wrap;
+    align-items: center;
   }
 
   /* Wrong words list */
@@ -322,11 +346,11 @@
     }
     #sidebar.on { left: 0; }
     main { padding: 10px 12px 90px; }
-    .word-chip .cells { width: 52px; }
-    .tian { height: 26px; }
-    .tian .char { font-size: 17px; }
+    .zi { width: 26px; }
+    .tian { height: 28px; }
+    .tian .char { font-size: 18px; }
     .sline { height: 15px; }
-    .sline .pinyin { font-size: 9px; }
+    .sline .pinyin { font-size: 10px; }
     .toolbar { gap: 10px; flex-wrap: wrap; }
     header { padding: 8px 10px; gap: 6px; flex-wrap: nowrap; }
     header h1 { font-size: 14px; }
@@ -335,9 +359,24 @@
   }
 
   @media print {
+    @page { size: A4 landscape; margin: 0; }
+    html, body { background: #fff !important; margin: 0; padding: 0; }
     body * { visibility: hidden; }
-    #sheetCanvas, #sheetCanvas * { visibility: visible; }
-    #sheetCanvas { position: absolute; left: 0; top: 0; border: none; }
+    #sheetModal, #sheetModal * { visibility: visible; }
+    #sheetModal .modal-header, #sheetModal .modal-body .sheet-controls { display: none !important; }
+    #sheetModal .modal-card { all: unset; }
+    #sheetModal .modal-body { all: unset; }
+    #sheetCanvasWrap {
+      all: unset; display: block;
+    }
+    #sheetCanvasWrap canvas {
+      position: absolute; left: 0; top: 0;
+      width: 100vw !important; height: auto !important;
+      border: none; margin: 0; page-break-after: always; break-after: page;
+    }
+    #sheetCanvasWrap canvas:last-child {
+      page-break-after: auto; break-after: auto;
+    }
   }
 </style>
 </head>
@@ -367,6 +406,7 @@
         <button id="tabWrong" style="border:none;border-radius:0;padding:6px 14px;background:var(--card)">错题本 <span id="tabWrongCount" style="background:var(--accent);color:#fff;border-radius:10px;padding:1px 6px;font-size:11px;margin-left:2px;display:none">0</span></button>
       </div>
       <label><input type="checkbox" id="showSupp" checked> 显示补充词语</label>
+      <label><input type="checkbox" id="showPinyin" checked> 显示拼音</label>
       <input type="text" id="search" placeholder="搜索词语 / 拼音...">
       <span id="stats"></span>
       <div style="flex:1"></div>
@@ -435,12 +475,13 @@
     </div>
     <div class="modal-body">
       <div class="sheet-controls">
+        <span id="sheetInfo" style="color:var(--muted);font-size:12px">共 0 页</span>
+        <div class="grow"></div>
         <button id="sheetRegen">重新生成</button>
         <button id="sheetPrint">🖨 打印</button>
         <button id="sheetDownload">⬇ 下载图片</button>
       </div>
-      <canvas id="sheetCanvas" width="1754" height="1240"></canvas>
-      <p style="color:var(--muted);font-size:12px;text-align:center;margin-top:8px">A4 横向 · 左列拼音 · 右侧田字格</p>
+      <div id="sheetCanvasWrap"></div>
     </div>
   </div>
 </div>
@@ -483,6 +524,7 @@ const state = {
   // key=bookId::w, value={ order, word }
   selected: new Map(),
   showSupplement: true,
+  showPinyin: true,
   groupByLesson: true,
   searchText: '',
   viewMode: 'normal', // 'normal' | 'wrong'
@@ -521,6 +563,7 @@ function loadPrefs() {
     const p = JSON.parse(localStorage.getItem(LS_PREFS) || '{}');
     if (p.gradeId) state.currentBookId = p.gradeId;
     if (typeof p.showSupplement === 'boolean') state.showSupplement = p.showSupplement;
+    if (typeof p.showPinyin === 'boolean') state.showPinyin = p.showPinyin;
     if (typeof p.dictRepeat === 'number') state.dictRepeat = p.dictRepeat;
     if (typeof p.dictGapSec === 'number') state.dictGapSec = p.dictGapSec;
     if (typeof p.dictShuffle === 'boolean') state.dictShuffle = p.dictShuffle;
@@ -530,6 +573,7 @@ function savePrefs() {
   localStorage.setItem(LS_PREFS, JSON.stringify({
     gradeId: state.currentBookId,
     showSupplement: state.showSupplement,
+    showPinyin: state.showPinyin,
     dictRepeat: state.dictRepeat,
     dictGapSec: state.dictGapSec,
     dictShuffle: state.dictShuffle,
@@ -741,7 +785,8 @@ function renderWords() {
       .map(lid => {
         const ls = lessonInfo[lid];
         const unit = unitInfo[ls.unit];
-        return `<div class="lesson-group"><div class="lg-title">${unit.name} · ${ls.title} <span class="lg-count">${groups[lid].length} 词</span></div>
+        return `<div class="lesson-group"><div class="lg-title">${unit.name} · ${ls.title} <span class="lg-count">${groups[lid].length} 词</span>
+          <label class="lg-check" data-lid="${lid}"><input type="checkbox"> 全选</label></div>
           <div class="word-grid">${groups[lid].map(wordChipHTML).join('')}</div></div>`;
       }).join('') + '</div>';
   } else {
@@ -771,6 +816,24 @@ function renderWords() {
     }));
   });
 
+  // 全选 / 取消某课
+  $$('.lg-check', container).forEach(lab => {
+    const lid = lab.dataset.lid;
+    const input = lab.querySelector('input');
+    const lessonWords = (book && book.words.filter(w => w.lesson === lid)) || [];
+    const allSelected = lessonWords.length > 0 && lessonWords.every(w => state.selected.has(w.key));
+    input.checked = allSelected;
+    input.indeterminate = !allSelected && lessonWords.some(w => state.selected.has(w.key));
+    input.addEventListener('change', () => {
+      lessonWords.forEach(w => {
+        if (input.checked) state.selected.set(w.key, (state.selected.size+1));
+        else state.selected.delete(w.key);
+      });
+      state.lessonState.set(lid, input.checked ? 'all' : 'none');
+      renderSidebar(); renderWords(); updateDock();
+    });
+  });
+
   // 更新已选中视觉
   $$('.word-chip', container).forEach(c => {
     if (state.selected.has(c.dataset.key)) c.classList.add('selected');
@@ -794,16 +857,18 @@ function wordChipHTML(w) {
   const pinyinArr = splitPinyin(w.py, w.w);
   const chars = [...w.w];
   const n = chars.length;
+  // units: 2字词占 1 格 (64px), 3/4字词占 2 格 (128px) — 行末自动对齐
+  const units = n <= 2 ? 1 : 2;
   const ziClass = n >= 4 ? ' xnarrow' : n >= 3 ? ' narrow' : '';
   const cellsHTML = chars.map((c, i) => {
     const py = pinyinArr[i] || '';
     return `<div class="zi${ziClass}"><div class="sline"><span class="pinyin">${py}</span></div><div class="tian"><span class="char">${c}</span></div></div>`;
   }).join('');
-  return `<div class="word-chip${selected}${supp}" data-key="${w.key}">
+  return `<div class="word-chip${selected}${supp}" data-key="${w.key}" data-units="${units}">
     <div class="cells">${cellsHTML}</div>
     <div class="actions">
-      <span class="act play" data-w="${w.w}" title="朗读">🔊</span>
-      <span class="act ${wrong?'wrong':'info'}" data-key="${w.key}" title="详情">${wrong?'★':'ⓘ'}</span>
+      <span class="act play" data-w="${w.w}" title="朗读"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span>
+      <span class="act ${wrong?'wrong':'info'}" data-key="${w.key}" title="详情">${wrong?'★':'<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'}</span>
     </div>
   </div>`;
 }
@@ -813,15 +878,16 @@ function wrongChipHTML(w) {
   const pinyinArr = splitPinyin(w.py, w.w);
   const chars = [...w.w];
   const n = chars.length;
+  const units = n <= 2 ? 1 : 2;
   const ziClass = n >= 4 ? ' xnarrow' : n >= 3 ? ' narrow' : '';
   const cellsHTML = chars.map((c, i) => {
     const py = pinyinArr[i] || '';
     return `<div class="zi${ziClass}"><div class="sline"><span class="pinyin">${py}</span></div><div class="tian"><span class="char">${c}</span></div></div>`;
   }).join('');
-  return `<div class="word-chip${supp}" data-key="${w.key}">
+  return `<div class="word-chip${supp}" data-key="${w.key}" data-units="${units}">
     <div class="cells">${cellsHTML}</div>
     <div class="actions">
-      <span class="act play" data-w="${w.w}" title="朗读">🔊</span>
+      <span class="act play" data-w="${w.w}" title="朗读"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span>
       <span class="act wrong" data-key="${w.key}" title="详情">★</span>
       <span class="act remove" data-key="${w.key}" title="从错题本移除">✕</span>
     </div>
@@ -923,142 +989,152 @@ function onDictateReplay() {
 }
 function stopDictate() { state._dictateCancel = true; finishDictate(); }
 
-// ========== 默写纸 ==========
+// ========== 默写纸（艾宾浩斯遗忘曲线）==========
 function openSheet() {
   if (state.selected.size === 0) { toast('请先选词'); return; }
   $('#sheetModal').classList.add('on');
   drawSheet();
 }
-function drawSheet() {
-  const canvas = $('#sheetCanvas');
+function pad(n) { return String(n).padStart(2, '0'); }
+
+function drawOneSheet(words, pageIdx) {
+  const W = 1754, H = 1240; // A4 横向 @ 96dpi
+  const DPR = 2;
+  const canvas = document.createElement('canvas');
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
   const ctx = canvas.getContext('2d');
-  const scale = 2;
-  const W = 1754, H = 1240; // A4 横向 @ 2x 约 264 dpi
-  canvas.width = W; canvas.height = H;
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, W, H);
 
-  if (!state.currentBookId) return;
-  const book = CN.books[state.currentBookId];
-  const selectedWords = [...state.selected.keys()].map(k => book.words.find(w => w.key === k)).filter(Boolean);
-  // 复习间隔（天）
-  const intervals = [30, 15, 7, 4, 2, 1];
-  // 分配：每天 5 行，一张纸 2 天，最多 10 词
-  const PER_DAY = 5, DAYS_PER_SHEET = 2;
-  // 我们只处理前 10 个词作为示例（剩下的可多张，但简化为 1 张）
-  const words = selectedWords.slice(0, PER_DAY * DAYS_PER_SHEET);
+  // 艾宾浩斯间隔
+  const intervals = [1, 2, 4, 7, 15, 30];
+  const today = new Date();
+  const colDates = intervals.map(d => {
+    const dt = new Date(today.getTime() + d * 86400000);
+    return `${pad(dt.getMonth()+1)}月${pad(dt.getDate())}日`;
+  });
 
-  const pagePad = 60;
-  const contentTop = pagePad + 60; // 留 header
-  const colHeaderH = 36;
-  // 列布局：6 个复习间隔 + 第 7 列 = 田字格
-  // 拼音列宽度（6 列各一个，加上田字格列）
-  const numCols = intervals.length; // 6 列间隔
-  const gridLeft = pagePad + 200; // 留第 0 列"日期/间隔"
-  const gridRight = W - pagePad - 380; // 右侧留田字格列
-  const cellW = (gridRight - gridLeft) / numCols;
-  const cellH = (H - contentTop - pagePad) / (PER_DAY * DAYS_PER_SHEET);
+  const pagePad = 70;
+  const tableTop = pagePad;
+  const headerRowH = 50;
+  const numRows = 15;
+  const tableBottom = H - pagePad;
+  const tableLeft = pagePad;
+  const tableRight = W - pagePad;
+  const tableW = tableRight - tableLeft;
+  const tableH = tableBottom - tableTop;
+  const pinyinColW = 220;
+  const colW = (tableW - pinyinColW) / intervals.length;
+  const rowH = (tableH - headerRowH) / numRows;
 
-  // 标题
-  ctx.fillStyle = '#333'; ctx.font = 'bold 34px "Noto Serif SC", STSong, serif';
-  ctx.textAlign = 'left';
-  ctx.fillText(`${book.name} · 艾宾浩斯默写纸`, pagePad, pagePad + 36);
+  // === 表头 ===
+  ctx.fillStyle = '#eef4ec';
+  ctx.fillRect(tableLeft, tableTop, tableW, headerRowH);
+  ctx.strokeStyle = '#7c8c76';
+  ctx.lineWidth = 1.2;
+  ctx.strokeRect(tableLeft, tableTop, tableW, headerRowH);
 
-  // 画 2 天
-  for (let dayIdx = 0; dayIdx < DAYS_PER_SHEET; dayIdx++) {
-    const dayLabel = dayIdx === 0 ? '第一天' : '第二天';
-    const dayTop = contentTop + dayIdx * PER_DAY * cellH;
+  // 拼音列表头
+  ctx.fillStyle = '#6f7c6a';
+  ctx.font = 'bold 15px "Noto Serif SC", STSong, serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillText('拼音', tableLeft + pinyinColW / 2, tableTop + headerRowH / 2 + 6);
 
-    // 日标题
-    ctx.fillStyle = '#333'; ctx.font = 'bold 20px "Noto Serif SC", STSong, serif';
-    ctx.fillText(dayLabel, pagePad, dayTop + 24);
+  // 6 个日期
+  ctx.fillStyle = '#2f3329';
+  ctx.font = 'bold 17px "Noto Serif SC", STSong, serif';
+  colDates.forEach((d, i) => {
+    const cx = tableLeft + pinyinColW + colW * i + colW / 2;
+    ctx.fillText(d, cx, tableTop + headerRowH / 2 + 6);
+  });
 
-    // 列头：间隔天数
-    ctx.fillStyle = '#7a7268'; ctx.font = '14px "Noto Serif SC", STSong, serif'; ctx.textAlign = 'center';
-    intervals.forEach((iv, i) => {
-      const cx = gridLeft + cellW * i + cellW / 2;
-      ctx.fillText(`${iv}天后`, cx, dayTop + 14);
-    });
-    // 田字格列头
-    ctx.fillText('默写', gridRight + 380/2, dayTop + 14);
+  // === 表头下横线 ===
+  ctx.strokeStyle = '#7c8c76';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(tableLeft, tableTop + headerRowH);
+  ctx.lineTo(tableRight, tableTop + headerRowH);
+  ctx.stroke();
 
-    // 分隔线
-    ctx.strokeStyle = '#bbb'; ctx.lineWidth = 1;
+  // === 竖线 ===
+  ctx.strokeStyle = '#b6c2af';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(tableLeft + pinyinColW, tableTop);
+  ctx.lineTo(tableLeft + pinyinColW, tableBottom);
+  ctx.stroke();
+  for (let i = 1; i < intervals.length; i++) {
+    const x = tableLeft + pinyinColW + colW * i;
     ctx.beginPath();
-    ctx.moveTo(gridLeft, dayTop + 22); ctx.lineTo(gridRight + 380, dayTop + 22);
+    ctx.moveTo(x, tableTop);
+    ctx.lineTo(x, tableBottom);
     ctx.stroke();
+  }
 
-    // 5 行
-    for (let r = 0; r < PER_DAY; r++) {
-      const wordIdx = dayIdx * PER_DAY + r;
-      const w = words[wordIdx];
-      const rowTop = dayTop + colHeaderH + r * cellH;
-      const rowMid = rowTop + cellH / 2;
+  // === 横线 ===
+  ctx.strokeStyle = '#b6c2af';
+  ctx.lineWidth = 1;
+  for (let r = 1; r < numRows; r++) {
+    const y = tableTop + headerRowH + rowH * r;
+    ctx.beginPath();
+    ctx.moveTo(tableLeft, y);
+    ctx.lineTo(tableRight, y);
+    ctx.stroke();
+  }
 
-      // 左侧：带声调拼音
-      ctx.textAlign = 'left';
-      ctx.fillStyle = '#222'; ctx.font = 'bold 24px "Noto Serif SC", STSong, serif';
-      if (w) ctx.fillText(w.py, gridLeft - cellW * 0.9, rowMid + 8);
+  // === 外框 ===
+  ctx.strokeStyle = '#7c8c76';
+  ctx.lineWidth = 1.2;
+  ctx.strokeRect(tableLeft, tableTop, tableW, tableH);
 
-      // 中间 6 列：预留默写位置（空）
-      // 画横向分隔线
-      ctx.strokeStyle = '#e0dcd0'; ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(gridLeft, rowTop + cellH); ctx.lineTo(gridRight + 380, rowTop + cellH);
-      ctx.stroke();
+  // === 拼音（只有拼音列有内容，其余列是空白格子让用户手写）===
+  for (let r = 0; r < numRows; r++) {
+    const rowTop = tableTop + headerRowH + rowH * r;
+    const rowMid = rowTop + rowH / 2;
+    const w = words[r];
 
-      // 竖线分隔 6 列
-      ctx.strokeStyle = '#ddd8cc';
-      for (let i = 1; i <= numCols; i++) {
-        const x = gridLeft + cellW * i;
-        ctx.beginPath(); ctx.moveTo(x, rowTop); ctx.lineTo(x, rowTop + cellH); ctx.stroke();
-      }
-      // 田字格左竖线
-      ctx.strokeStyle = '#bbb';
-      ctx.beginPath(); ctx.moveTo(gridRight, rowTop); ctx.lineTo(gridRight, rowTop + cellH); ctx.stroke();
-
-      // 右侧：田字格
-      if (w) {
-        drawTianRow(ctx, gridRight + 10, rowTop + 4, 360, cellH - 8, w.w);
-      }
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    if (w) {
+      ctx.fillStyle = '#2f3329';
+      ctx.font = 'bold 20px Arial, "Noto Sans", sans-serif';
+      ctx.fillText(w.py, tableLeft + pinyinColW / 2, rowMid + 8);
+    } else {
+      ctx.fillStyle = '#c4cfbe';
+      ctx.font = '18px sans-serif';
+      ctx.fillText('—', tableLeft + pinyinColW / 2, rowMid + 6);
     }
   }
 
-  // 外框
-  ctx.strokeStyle = '#999'; ctx.lineWidth = 1;
-  ctx.strokeRect(pagePad, contentTop - 10, W - 2*pagePad, H - contentTop - pagePad + 10);
+  return canvas;
 }
-function drawTianRow(ctx, x, y, w, h, word) {
-  // 等宽分字
-  const chars = [...word];
-  const n = chars.length; if (n === 0) return;
-  const gap = 6;
-  const totalGap = gap * (n - 1);
-  const size = Math.min((w - totalGap) / n, h);
-  const startY = y + (h - size) / 2;
-  for (let i = 0; i < n; i++) {
-    const cx = x + i * (size + gap);
-    drawTianCell(ctx, cx, startY, size, chars[i]);
+
+function drawSheet() {
+  if (!state.currentBookId) return;
+  const book = CN.books[state.currentBookId];
+  const selectedWords = [...state.selected.keys()]
+    .map(k => book.words.find(w => w.key === k)).filter(Boolean);
+
+  const wrap = $('#sheetCanvasWrap');
+  wrap.innerHTML = '';
+
+  const PER_PAGE = 15;
+  const pages = Math.max(1, Math.ceil(selectedWords.length / PER_PAGE));
+
+  for (let p = 0; p < pages; p++) {
+    const slice = selectedWords.slice(p * PER_PAGE, p * PER_PAGE + PER_PAGE);
+    // 用空词填充到 15 行
+    while (slice.length < PER_PAGE) slice.push(null);
+    const cv = drawOneSheet(slice, p);
+    wrap.appendChild(cv);
   }
-}
-function drawTianCell(ctx, x, y, size, ch) {
-  // 外框
-  ctx.strokeStyle = '#333'; ctx.lineWidth = 2;
-  ctx.strokeRect(x, y, size, size);
-  // 虚线十字
-  ctx.save();
-  ctx.strokeStyle = '#d6c9a8'; ctx.lineWidth = 1;
-  ctx.setLineDash([4, 4]);
-  ctx.beginPath();
-  ctx.moveTo(x + size/2, y); ctx.lineTo(x + size/2, y + size);
-  ctx.moveTo(x, y + size/2); ctx.lineTo(x + size, y + size/2);
-  ctx.stroke();
-  ctx.restore();
-  // 字
-  ctx.fillStyle = '#333';
-  ctx.font = `${Math.floor(size * 0.85)}px "STKaiti", "KaiTi", "楷体", serif`;
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(ch, x + size/2, y + size/2);
+
+  $('#sheetInfo').textContent = `共 ${pages} 页 · ${selectedWords.length} 词`;
 }
 
 // ========== 词语详情 ==========
@@ -1171,12 +1247,20 @@ function init() {
   $('#sheetBtn').addEventListener('click', openSheet);
   $('#sheetRegen').addEventListener('click', drawSheet);
   $('#sheetPrint').addEventListener('click', () => window.print());
-  $('#sheetDownload').addEventListener('click', () => {
-    const c = $('#sheetCanvas');
-    const a = document.createElement('a');
-    a.href = c.toDataURL('image/png');
-    a.download = '默写纸.png';
-    a.click();
+  $('#sheetDownload').addEventListener('click', async () => {
+    const cvs = $$('#sheetCanvasWrap canvas');
+    if (!cvs.length) return;
+    // 循环下载，给每个文件加序号
+    for (let i = 0; i < cvs.length; i++) {
+      const a = document.createElement('a');
+      a.href = cvs[i].toDataURL('image/png');
+      a.download = cvs.length > 1 ? `默写纸_第${i+1}页.png` : '默写纸.png';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      // 间隔避免浏览器拦截连续下载
+      await new Promise(r => setTimeout(r, 150));
+    }
   });
   $('#tabNormal').addEventListener('click', () => setViewMode('normal'));
   $('#tabWrong').addEventListener('click', () => setViewMode('wrong'));
@@ -1197,6 +1281,13 @@ function init() {
       });
     }
     savePrefs(); renderWords(); updateDock(); renderSidebar();
+  });
+  $('#showPinyin').checked = state.showPinyin;
+  if (!state.showPinyin) document.body.classList.add('no-pinyin');
+  $('#showPinyin').addEventListener('change', e => {
+    state.showPinyin = e.target.checked;
+    document.body.classList.toggle('no-pinyin', !state.showPinyin);
+    savePrefs(); renderWords();
   });
   $('#clearSel').addEventListener('click', () => {
     if (state.selected.size === 0) { toast('当前没有选中的词'); return; }
