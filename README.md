@@ -1,8 +1,11 @@
 # CNWords · 小学语文听词
 
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-部署成功-brightgreen?style=flat-square)](https://xiaoyuchen.github.io/CNWords/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE)
+
 纯前端单文件小学语文词语听写网页，支持田字格展示、在线 TTS 听写、错题本、艾宾浩斯默写纸多页生成与打印。
 
-**在线访问：https://xiaoyuchen.github.io/CNWords/**
+### 🌐 [立即访问在线演示 →](https://xiaoyuchen.github.io/CNWords/)
 
 ---
 
