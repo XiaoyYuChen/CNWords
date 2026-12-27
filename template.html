@@ -727,35 +727,44 @@ function currentBookWords() {
 function renderWords() {
   const container = $('#wordList');
 
-  // ===== 错题本视图（跨册） =====
+  // ===== 错题本视图 =====
   if (state.viewMode === 'wrong') {
-    const wb = loadWrong();
-    let items = Object.values(wb).map(x => ({
-      key: `${x.bookId}::${x.w}`, w: x.w, py: x.py, supp: !!x.supp,
-      bookId: x.bookId, unit: '', lesson: '',
-    }));
-    if (state.searchText.trim()) {
-      const q = state.searchText.trim().toLowerCase();
-      items = items.filter(w => w.w.toLowerCase().includes(q) || w.py.toLowerCase().includes(q));
-    }
-    if (items.length === 0) {
-      container.innerHTML = '<div style="color:var(--muted);padding:60px 20px;text-align:center">错题本是空的 ✨<br>去「全部词语」里点卡片加入错题本吧</div>';
+    if (!state.currentBookId) {
+      container.innerHTML = '<div style="color:var(--muted);padding:60px 20px;text-align:center">👈 请先选择年级，再查看错题本</div>';
       $('#stats').textContent = '';
       return;
     }
-    // 按册分组
-    const groups = {};
-    items.forEach(w => { (groups[w.bookId] = groups[w.bookId] || []).push(w); });
-    const html = Object.entries(groups).sort((a,b) => a[0].localeCompare(b[0]))
-      .map(([bid, arr]) => {
-        const bookInfo = CN.catalog.find(c => c.id === bid);
-        const name = bookInfo ? bookInfo.name : bid;
-        return `<div class="lesson-group"><div class="lg-title">${name} <span class="lg-count">${arr.length} 词</span></div>
-          <div class="word-grid">${arr.map(wrongChipHTML).join('')}</div></div>`;
-      }).join('');
-    container.innerHTML = `<div class="word-list">${html}</div>`;
+    const wb = loadWrong();
+    const book = CN.books[state.currentBookId];
+    const lessonInfo = {}; book.units.forEach(u => u.lessons.forEach(l => lessonInfo[l.id] = l));
+    const unitInfo = {}; book.units.forEach(u => unitInfo[u.id] = u);
 
-    // ⬇️ 也绑定 chip 点击事件（选/详情/朗读/移除）
+    // 过滤：只留错题本里有的词（且属于当前书本）
+    let words = book.words.filter(w => wb[w.key]);
+    if (state.searchText.trim()) {
+      const q = state.searchText.trim().toLowerCase();
+      words = words.filter(w => w.w.toLowerCase().includes(q) || w.py.toLowerCase().includes(q));
+    }
+    if (words.length === 0) {
+      container.innerHTML = '<div style="color:var(--muted);padding:60px 20px;text-align:center">当前书本错题本是空的 ✨<br>去「全部词语」里点卡片加入错题本吧</div>';
+      $('#stats').textContent = '';
+      return;
+    }
+
+    const groups = {};
+    words.forEach(w => { (groups[w.lesson] = groups[w.lesson] || []).push(w); });
+    const orderedLessons = book.units.flatMap(u => u.lessons).map(l => l.id);
+    container.innerHTML = '<div class="word-list">' + orderedLessons
+      .filter(lid => groups[lid])
+      .map(lid => {
+        const ls = lessonInfo[lid];
+        const unit = unitInfo[ls.unit];
+        return `<div class="lesson-group"><div class="lg-title">${unit.name} · ${ls.title} <span class="lg-count">${groups[lid].length} 词</span>
+          <label class="lg-check" data-lid="${lid}"><input type="checkbox"> 全选</label></div>
+          <div class="word-grid">${groups[lid].map(wordChipHTML).join('')}</div></div>`;
+      }).join('') + '</div>';
+
+    // 绑定 chip 事件
     $$('.word-chip', container).forEach(chip => {
       const key = chip.dataset.key;
       chip.addEventListener('click', e => {
@@ -769,17 +778,40 @@ function renderWords() {
       $$('.actions .act', chip).forEach(s => s.addEventListener('click', e => {
         e.stopPropagation();
         if (s.classList.contains('play')) playWord(s.dataset.w);
-        else if (s.classList.contains('wrong')) openDetail(s.dataset.key);
+        else if (s.classList.contains('info') || s.classList.contains('wrong')) openDetail(s.dataset.key);
         else if (s.classList.contains('remove')) {
           const wb = loadWrong(); delete wb[chip.dataset.key]; saveWrong(wb); updateWrongCount();
-          // 移除时同时取消选中
           state.selected.delete(chip.dataset.key);
           renderWords(); updateDock(); toast('已从错题本移除');
         }
       }));
     });
 
-    $('#stats').textContent = `错题本共 ${items.length} 词`;
+    // 全选 / 取消某课（只选该课的错题）
+    $$('.lg-check', container).forEach(lab => {
+      const lid = lab.dataset.lid;
+      const input = lab.querySelector('input');
+      // 这课里属于错题本的词
+      const lessonWrongWords = book.words.filter(w => w.lesson === lid && wb[w.key]);
+      const allSelected = lessonWrongWords.length > 0 && lessonWrongWords.every(w => state.selected.has(w.key));
+      input.checked = allSelected;
+      input.indeterminate = !allSelected && lessonWrongWords.some(w => state.selected.has(w.key));
+      input.addEventListener('change', () => {
+        lessonWrongWords.forEach(w => {
+          if (input.checked) state.selected.set(w.key, (state.selected.size+1));
+          else state.selected.delete(w.key);
+        });
+        renderSidebar(); renderWords(); updateDock();
+      });
+    });
+
+    // 更新选中视觉
+    $$('.word-chip', container).forEach(c => {
+      if (state.selected.has(c.dataset.key)) c.classList.add('selected');
+    });
+
+    const suppCount = words.filter(w => w.supp).length;
+    $('#stats').textContent = `错题本 · 当前书本 ${words.length} 词 · 补充 ${suppCount}`;
     return;
   }
 
@@ -1097,7 +1129,7 @@ function drawOneSheet(words, headerLabel, pageNum, totalPages, pageIdx) {
   ctx.fillRect(0, 0, W, H);
 
   // 艾宾浩斯间隔
-  const intervals = [1, 2, 4, 7, 15, 30];
+  const intervals = [30, 15, 7, 4, 2, 1];
 
   const pagePad = 70;
   const titleAreaH = 56;  // 标题区域高度
