@@ -1241,22 +1241,25 @@ function drawOneSheet(words, headerLabel, pageNum, totalPages, pageIdx) {
 
 function buildSheetLabel(dateStr, selectionInfo, pageNum, totalPages) {
   const pagePart = totalPages > 1 ? `  第${pageNum}页` : '';
+  const parts = [];
+  if (selectionInfo.wrong) parts.push('错题本');
   if (selectionInfo.mode === 'lesson') {
     // 整课模式：课程名+日期+页码
-    const lessonStr = selectionInfo.lessonTitles.join(' / ');
-    return `${lessonStr}  ${dateStr}${pagePart}`;
+    parts.push(selectionInfo.lessonTitles.join(' / '));
   }
-  // 随机模式：日期+页码
-  return `${dateStr}${pagePart}`;
+  // 日期+页码
+  parts.push(`${dateStr}${pagePart}`);
+  return parts.join('  ');
 }
 
 function buildDownloadFilename(dateStr, selectionInfo, pageNum, totalPages) {
   const pagePart = totalPages > 1 ? `_第${pageNum}页` : '';
+  const wrongPart = selectionInfo.wrong ? '错题本_' : '';
   if (selectionInfo.mode === 'lesson') {
     const safeName = selectionInfo.lessonTitles.join('+').replace(/[\\/:*?"<>|]/g, '');
-    return `默写纸_${safeName}_${dateStr.replace(/\//g, '')}${pagePart}.png`;
+    return `默写纸_${wrongPart}${safeName}_${dateStr.replace(/\//g, '')}${pagePart}.png`;
   }
-  return `默写纸_${dateStr.replace(/\//g, '')}${pagePart}.png`;
+  return `默写纸_${wrongPart}${dateStr.replace(/\//g, '')}${pagePart}.png`;
 }
 
 function drawSheet() {
@@ -1277,12 +1280,14 @@ function drawSheet() {
   const today = new Date();
   const dateStr = `${today.getFullYear()}/${pad(today.getMonth()+1)}/${pad(today.getDate())}`;
   const selectionInfo = detectSelectionMode(items);
+  selectionInfo.wrong = state.viewMode === 'wrong';
 
   // 把 selectionInfo 存到 wrap.dataset 供下载按钮用
   wrap.dataset.dateStr = dateStr;
   wrap.dataset.mode = selectionInfo.mode;
   wrap.dataset.lessonTitles = selectionInfo.lessonTitles.join('||');
   wrap.dataset.totalPages = pages;
+  wrap.dataset.wrong = selectionInfo.wrong ? '1' : '';
 
   for (let p = 0; p < pages; p++) {
     const slice = selectedWords.slice(p * PER_PAGE, p * PER_PAGE + PER_PAGE);
@@ -1298,7 +1303,8 @@ function drawSheet() {
   const modeText = selectionInfo.mode === 'lesson'
     ? `整课：${selectionInfo.lessonTitles.join(' / ')}`
     : '随机选择';
-  $('#sheetInfo').textContent = `${modeText} · 共 ${pages} 页 · ${selectedWords.length} 词`;
+  const wrongPrefix = selectionInfo.wrong ? '错题本 · ' : '';
+  $('#sheetInfo').textContent = `${wrongPrefix}${modeText} · 共 ${pages} 页 · ${selectedWords.length} 词`;
 }
 
 // ========== 词语详情 ==========
@@ -1470,7 +1476,8 @@ function init() {
     const dateStr = wrap.dataset.dateStr || '';
     const selectionInfo = {
       mode: wrap.dataset.mode || 'random',
-      lessonTitles: (wrap.dataset.lessonTitles || '').split('||').filter(Boolean)
+      lessonTitles: (wrap.dataset.lessonTitles || '').split('||').filter(Boolean),
+      wrong: wrap.dataset.wrong === '1'
     };
     const totalPages = parseInt(wrap.dataset.totalPages || cvs.length, 10);
     cvs.forEach((cv, i) => {
