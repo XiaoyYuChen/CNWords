@@ -1,0 +1,2106 @@
+{
+ "id": "cn-3-2",
+ "grade": 3,
+ "term": 2,
+ "name": "三年级下册",
+ "title": "三年级下册词语表",
+ "units": [
+  {
+   "id": "u1",
+   "name": "第1单元",
+   "lessons": [
+    {
+     "id": "u1-l1",
+     "title": "燕子",
+     "order": "②",
+     "unit": "u1"
+    },
+    {
+     "id": "u1-l2",
+     "title": "荷花",
+     "order": "③",
+     "unit": "u1"
+    },
+    {
+     "id": "u1-yard",
+     "title": "语文园地一",
+     "order": "",
+     "unit": "u1"
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "name": "第2单元",
+   "lessons": [
+    {
+     "id": "u2-l1",
+     "title": "会摇尾巴的狼",
+     "order": "⑥",
+     "unit": "u2"
+    },
+    {
+     "id": "u2-l2",
+     "title": "鹿角和鹿腿",
+     "order": "⑦",
+     "unit": "u2"
+    },
+    {
+     "id": "u2-yard",
+     "title": "语文园地二",
+     "order": "",
+     "unit": "u2"
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "name": "第3单元",
+   "lessons": [
+    {
+     "id": "u3-l1",
+     "title": "海底世界",
+     "order": "⑨",
+     "unit": "u3"
+    },
+    {
+     "id": "u3-l2",
+     "title": "石蜂",
+     "order": "⑩",
+     "unit": "u3"
+    },
+    {
+     "id": "u3-yard",
+     "title": "语文园地三",
+     "order": "",
+     "unit": "u3"
+    }
+   ]
+  },
+  {
+   "id": "u4",
+   "name": "第4单元",
+   "lessons": [
+    {
+     "id": "u4-l1",
+     "title": "纸的发明",
+     "order": "⑬",
+     "unit": "u4"
+    },
+    {
+     "id": "u4-l2",
+     "title": "赵州桥",
+     "order": "⑭",
+     "unit": "u4"
+    },
+    {
+     "id": "u4-l3",
+     "title": "语文园地四",
+     "order": "",
+     "unit": "u4"
+    }
+   ]
+  },
+  {
+   "id": "u5",
+   "name": "第5单元",
+   "lessons": [
+    {
+     "id": "u5-l1",
+     "title": "胡萝卜先生的长胡子",
+     "order": "⑯",
+     "unit": "u5"
+    },
+    {
+     "id": "u5-l2",
+     "title": "我变成了一棵树",
+     "order": "⑰",
+     "unit": "u5"
+    }
+   ]
+  },
+  {
+   "id": "u6",
+   "name": "第6单元",
+   "lessons": [
+    {
+     "id": "u6-l1",
+     "title": "童年的水墨画",
+     "order": "⑱",
+     "unit": "u6"
+    },
+    {
+     "id": "u6-l2",
+     "title": "肥皂泡",
+     "order": "⑲",
+     "unit": "u6"
+    },
+    {
+     "id": "u6-l3",
+     "title": "灰雀",
+     "order": "⑳",
+     "unit": "u6"
+    },
+    {
+     "id": "u6-yard",
+     "title": "语文园地六",
+     "order": "",
+     "unit": "u6"
+    }
+   ]
+  },
+  {
+   "id": "u7",
+   "name": "第7单元",
+   "lessons": [
+    {
+     "id": "u7-l1",
+     "title": "火烧云",
+     "order": "㉒",
+     "unit": "u7"
+    },
+    {
+     "id": "u7-l2",
+     "title": "暴风雨来临之前",
+     "order": "㉓",
+     "unit": "u7"
+    },
+    {
+     "id": "u7-l3",
+     "title": "我们奇妙的世界",
+     "order": "㉔",
+     "unit": "u7"
+    },
+    {
+     "id": "u7-yard",
+     "title": "语文园地七",
+     "order": "",
+     "unit": "u7"
+    }
+   ]
+  },
+  {
+   "id": "u8",
+   "name": "第8单元",
+   "lessons": [
+    {
+     "id": "u8-l1",
+     "title": "慢性子裁缝和急性子顾客",
+     "order": "㉕",
+     "unit": "u8"
+    },
+    {
+     "id": "u8-l2",
+     "title": "漏",
+     "order": "㉖",
+     "unit": "u8"
+    },
+    {
+     "id": "u8-yard",
+     "title": "语文园地八",
+     "order": "",
+     "unit": "u8"
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "key": "cn-3-2::燕子",
+   "w": "燕子",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-l1"
+  },
+  {
+   "key": "cn-3-2::乌黑",
+   "w": "乌黑",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-l1"
+  },
+  {
+   "key": "cn-3-2::剪刀",
+   "w": "剪刀",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-l1"
+  },
+  {
+   "key": "cn-3-2::活泼",
+   "w": "活泼",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-l1"
+  },
+  {
+   "key": "cn-3-2::轻风",
+   "w": "轻风",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-l1"
+  },
+  {
+   "key": "cn-3-2::洒落",
+   "w": "洒落",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-l1"
+  },
+  {
+   "key": "cn-3-2::赶集",
+   "w": "赶集",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-l1"
+  },
+  {
+   "key": "cn-3-2::光彩夺目",
+   "w": "光彩夺目",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-l1"
+  },
+  {
+   "key": "cn-3-2::春光",
+   "w": "春光",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-l1"
+  },
+  {
+   "key": "cn-3-2::偶尔",
+   "w": "偶尔",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-l1"
+  },
+  {
+   "key": "cn-3-2::闲散",
+   "w": "闲散",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-l1"
+  },
+  {
+   "key": "cn-3-2::纤细",
+   "w": "纤细",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-l1"
+  },
+  {
+   "key": "cn-3-2::电线",
+   "w": "电线",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-l1"
+  },
+  {
+   "key": "cn-3-2::荷花",
+   "w": "荷花",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-l2"
+  },
+  {
+   "key": "cn-3-2::公园",
+   "w": "公园",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-l2"
+  },
+  {
+   "key": "cn-3-2::清香",
+   "w": "清香",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-l2"
+  },
+  {
+   "key": "cn-3-2::赶紧",
+   "w": "赶紧",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-l2"
+  },
+  {
+   "key": "cn-3-2::荷叶",
+   "w": "荷叶",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-l2"
+  },
+  {
+   "key": "cn-3-2::莲蓬",
+   "w": "莲蓬",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-l2"
+  },
+  {
+   "key": "cn-3-2::破裂",
+   "w": "破裂",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-l2"
+  },
+  {
+   "key": "cn-3-2::姿势",
+   "w": "姿势",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-l2"
+  },
+  {
+   "key": "cn-3-2::画家",
+   "w": "画家",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-l2"
+  },
+  {
+   "key": "cn-3-2::本领",
+   "w": "本领",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-l2"
+  },
+  {
+   "key": "cn-3-2::了不起",
+   "w": "了不起",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-l2"
+  },
+  {
+   "key": "cn-3-2::微风",
+   "w": "微风",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-l2"
+  },
+  {
+   "key": "cn-3-2::停止",
+   "w": "停止",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-l2"
+  },
+  {
+   "key": "cn-3-2::匕首",
+   "w": "匕首",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-yard"
+  },
+  {
+   "key": "cn-3-2::乙方",
+   "w": "乙方",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-yard"
+  },
+  {
+   "key": "cn-3-2::冗长",
+   "w": "冗长",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-yard"
+  },
+  {
+   "key": "cn-3-2::军犬",
+   "w": "军犬",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-yard"
+  },
+  {
+   "key": "cn-3-2::兑换",
+   "w": "兑换",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-yard"
+  },
+  {
+   "key": "cn-3-2::争执",
+   "w": "争执",
+   "supp": false,
+   "unit": "u1",
+   "lesson": "u1-yard"
+  },
+  {
+   "key": "cn-3-2::友情",
+   "w": "友情",
+   "supp": false,
+   "unit": "u2",
+   "lesson": "u2-l1"
+  },
+  {
+   "key": "cn-3-2::认识",
+   "w": "认识",
+   "supp": false,
+   "unit": "u2",
+   "lesson": "u2-l1"
+  },
+  {
+   "key": "cn-3-2::忠诚",
+   "w": "忠诚",
+   "supp": false,
+   "unit": "u2",
+   "lesson": "u2-l1"
+  },
+  {
+   "key": "cn-3-2::驯良",
+   "w": "驯良",
+   "supp": false,
+   "unit": "u2",
+   "lesson": "u2-l1"
+  },
+  {
+   "key": "cn-3-2::善良",
+   "w": "善良",
+   "supp": false,
+   "unit": "u2",
+   "lesson": "u2-l1"
+  },
+  {
+   "key": "cn-3-2::温和",
+   "w": "温和",
+   "supp": false,
+   "unit": "u2",
+   "lesson": "u2-l1"
+  },
+  {
+   "key": "cn-3-2::答谢",
+   "w": "答谢",
+   "supp": false,
+   "unit": "u2",
+   "lesson": "u2-l1"
+  },
+  {
+   "key": "cn-3-2::花言巧语",
+   "w": "花言巧语",
+   "supp": false,
+   "unit": "u2",
+   "lesson": "u2-l1"
+  },
+  {
+   "key": "cn-3-2::着急",
+   "w": "着急",
+   "supp": false,
+   "unit": "u2",
+   "lesson": "u2-l1"
+  },
+  {
+   "key": "cn-3-2::相信",
+   "w": "相信",
+   "supp": false,
+   "unit": "u2",
+   "lesson": "u2-l1"
+  },
+  {
+   "key": "cn-3-2::尘土",
+   "w": "尘土",
+   "supp": false,
+   "unit": "u2",
+   "lesson": "u2-l1"
+  },
+  {
+   "key": "cn-3-2::凶恶",
+   "w": "凶恶",
+   "supp": false,
+   "unit": "u2",
+   "lesson": "u2-l1"
+  },
+  {
+   "key": "cn-3-2::恶狠狠",
+   "w": "恶狠狠",
+   "supp": false,
+   "unit": "u2",
+   "lesson": "u2-l1"
+  },
+  {
+   "key": "cn-3-2::猎人",
+   "w": "猎人",
+   "supp": false,
+   "unit": "u2",
+   "lesson": "u2-l1"
+  },
+  {
+   "key": "cn-3-2::收拾",
+   "w": "收拾",
+   "supp": false,
+   "unit": "u2",
+   "lesson": "u2-l1"
+  },
+  {
+   "key": "cn-3-2::痛快",
+   "w": "痛快",
+   "supp": false,
+   "unit": "u2",
+   "lesson": "u2-l2"
+  },
+  {
+   "key": "cn-3-2::匀称",
+   "w": "匀称",
+   "supp": false,
+   "unit": "u2",
+   "lesson": "u2-l2"
+  },
+  {
+   "key": "cn-3-2::精美",
+   "w": "精美",
+   "supp": false,
+   "unit": "u2",
+   "lesson": "u2-l2"
+  },
+  {
+   "key": "cn-3-2::别致",
+   "w": "别致",
+   "supp": false,
+   "unit": "u2",
+   "lesson": "u2-l2"
+  },
+  {
+   "key": "cn-3-2::眉头",
+   "w": "眉头",
+   "supp": false,
+   "unit": "u2",
+   "lesson": "u2-l2"
+  },
+  {
+   "key": "cn-3-2::没精打采",
+   "w": "没精打采",
+   "supp": false,
+   "unit": "u2",
+   "lesson": "u2-l2"
+  },
+  {
+   "key": "cn-3-2::机灵",
+   "w": "机灵",
+   "supp": false,
+   "unit": "u2",
+   "lesson": "u2-l2"
+  },
+  {
+   "key": "cn-3-2::灰心丧气",
+   "w": "灰心丧气",
+   "supp": false,
+   "unit": "u2",
+   "lesson": "u2-l2"
+  },
+  {
+   "key": "cn-3-2::机会",
+   "w": "机会",
+   "supp": false,
+   "unit": "u2",
+   "lesson": "u2-l2"
+  },
+  {
+   "key": "cn-3-2::叹气",
+   "w": "叹气",
+   "supp": false,
+   "unit": "u2",
+   "lesson": "u2-l2"
+  },
+  {
+   "key": "cn-3-2::逃生",
+   "w": "逃生",
+   "supp": false,
+   "unit": "u2",
+   "lesson": "u2-l2"
+  },
+  {
+   "key": "cn-3-2::宁静",
+   "w": "宁静",
+   "supp": false,
+   "unit": "u3",
+   "lesson": "u3-l1"
+  },
+  {
+   "key": "cn-3-2::器官",
+   "w": "器官",
+   "supp": false,
+   "unit": "u3",
+   "lesson": "u3-l1"
+  },
+  {
+   "key": "cn-3-2::是否",
+   "w": "是否",
+   "supp": false,
+   "unit": "u3",
+   "lesson": "u3-l1"
+  },
+  {
+   "key": "cn-3-2::窃窃私语",
+   "w": "窃窃私语",
+   "supp": false,
+   "unit": "u3",
+   "lesson": "u3-l1"
+  },
+  {
+   "key": "cn-3-2::危险",
+   "w": "危险",
+   "supp": false,
+   "unit": "u3",
+   "lesson": "u3-l1"
+  },
+  {
+   "key": "cn-3-2::方法",
+   "w": "方法",
+   "supp": false,
+   "unit": "u3",
+   "lesson": "u3-l1"
+  },
+  {
+   "key": "cn-3-2::肌肉",
+   "w": "肌肉",
+   "supp": false,
+   "unit": "u3",
+   "lesson": "u3-l1"
+  },
+  {
+   "key": "cn-3-2::攻击",
+   "w": "攻击",
+   "supp": false,
+   "unit": "u3",
+   "lesson": "u3-l1"
+  },
+  {
+   "key": "cn-3-2::利用",
+   "w": "利用",
+   "supp": false,
+   "unit": "u3",
+   "lesson": "u3-l1"
+  },
+  {
+   "key": "cn-3-2::后退",
+   "w": "后退",
+   "supp": false,
+   "unit": "u3",
+   "lesson": "u3-l1"
+  },
+  {
+   "key": "cn-3-2::免费",
+   "w": "免费",
+   "supp": false,
+   "unit": "u3",
+   "lesson": "u3-l1"
+  },
+  {
+   "key": "cn-3-2::差异",
+   "w": "差异",
+   "supp": false,
+   "unit": "u3",
+   "lesson": "u3-l1"
+  },
+  {
+   "key": "cn-3-2::清楚",
+   "w": "清楚",
+   "supp": false,
+   "unit": "u3",
+   "lesson": "u3-l1"
+  },
+  {
+   "key": "cn-3-2::奇异",
+   "w": "奇异",
+   "supp": false,
+   "unit": "u3",
+   "lesson": "u3-l1"
+  },
+  {
+   "key": "cn-3-2::实验",
+   "w": "实验",
+   "supp": false,
+   "unit": "u3",
+   "lesson": "u3-l2"
+  },
+  {
+   "key": "cn-3-2::验证",
+   "w": "验证",
+   "supp": false,
+   "unit": "u3",
+   "lesson": "u3-l2"
+  },
+  {
+   "key": "cn-3-2::记号",
+   "w": "记号",
+   "supp": false,
+   "unit": "u3",
+   "lesson": "u3-l2"
+  },
+  {
+   "key": "cn-3-2::减少",
+   "w": "减少",
+   "supp": false,
+   "unit": "u3",
+   "lesson": "u3-l2"
+  },
+  {
+   "key": "cn-3-2::阻力",
+   "w": "阻力",
+   "supp": false,
+   "unit": "u3",
+   "lesson": "u3-l2"
+  },
+  {
+   "key": "cn-3-2::大约",
+   "w": "大约",
+   "supp": false,
+   "unit": "u3",
+   "lesson": "u3-l2"
+  },
+  {
+   "key": "cn-3-2::包括",
+   "w": "包括",
+   "supp": false,
+   "unit": "u3",
+   "lesson": "u3-l2"
+  },
+  {
+   "key": "cn-3-2::检查",
+   "w": "检查",
+   "supp": false,
+   "unit": "u3",
+   "lesson": "u3-l2"
+  },
+  {
+   "key": "cn-3-2::至少",
+   "w": "至少",
+   "supp": false,
+   "unit": "u3",
+   "lesson": "u3-l2"
+  },
+  {
+   "key": "cn-3-2::迷失",
+   "w": "迷失",
+   "supp": false,
+   "unit": "u3",
+   "lesson": "u3-l2"
+  },
+  {
+   "key": "cn-3-2::无误",
+   "w": "无误",
+   "supp": false,
+   "unit": "u3",
+   "lesson": "u3-l2"
+  },
+  {
+   "key": "cn-3-2::逆风",
+   "w": "逆风",
+   "supp": false,
+   "unit": "u3",
+   "lesson": "u3-l2"
+  },
+  {
+   "key": "cn-3-2::陌生",
+   "w": "陌生",
+   "supp": false,
+   "unit": "u3",
+   "lesson": "u3-l2"
+  },
+  {
+   "key": "cn-3-2::景物",
+   "w": "景物",
+   "supp": false,
+   "unit": "u3",
+   "lesson": "u3-l2"
+  },
+  {
+   "key": "cn-3-2::能力",
+   "w": "能力",
+   "supp": false,
+   "unit": "u3",
+   "lesson": "u3-l2"
+  },
+  {
+   "key": "cn-3-2::文明",
+   "w": "文明",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l1"
+  },
+  {
+   "key": "cn-3-2::伟大",
+   "w": "伟大",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l1"
+  },
+  {
+   "key": "cn-3-2::贡献",
+   "w": "贡献",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l1"
+  },
+  {
+   "key": "cn-3-2::祖先",
+   "w": "祖先",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l1"
+  },
+  {
+   "key": "cn-3-2::创造",
+   "w": "创造",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l1"
+  },
+  {
+   "key": "cn-3-2::材料",
+   "w": "材料",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l1"
+  },
+  {
+   "key": "cn-3-2::尤其",
+   "w": "尤其",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l1"
+  },
+  {
+   "key": "cn-3-2::保存",
+   "w": "保存",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l1"
+  },
+  {
+   "key": "cn-3-2::吸收",
+   "w": "吸收",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l1"
+  },
+  {
+   "key": "cn-3-2::积累",
+   "w": "积累",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l1"
+  },
+  {
+   "key": "cn-3-2::经验",
+   "w": "经验",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l1"
+  },
+  {
+   "key": "cn-3-2::改进",
+   "w": "改进",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l1"
+  },
+  {
+   "key": "cn-3-2::价格",
+   "w": "价格",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l1"
+  },
+  {
+   "key": "cn-3-2::便宜",
+   "w": "便宜",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l1"
+  },
+  {
+   "key": "cn-3-2::满足",
+   "w": "满足",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l1"
+  },
+  {
+   "key": "cn-3-2::促进",
+   "w": "促进",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l1"
+  },
+  {
+   "key": "cn-3-2::社会",
+   "w": "社会",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l1"
+  },
+  {
+   "key": "cn-3-2::闻名",
+   "w": "闻名",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l2"
+  },
+  {
+   "key": "cn-3-2::设计",
+   "w": "设计",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l2"
+  },
+  {
+   "key": "cn-3-2::创举",
+   "w": "创举",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l2"
+  },
+  {
+   "key": "cn-3-2::减轻",
+   "w": "减轻",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l2"
+  },
+  {
+   "key": "cn-3-2::不但",
+   "w": "不但",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l2"
+  },
+  {
+   "key": "cn-3-2::坚固",
+   "w": "坚固",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l2"
+  },
+  {
+   "key": "cn-3-2::而且",
+   "w": "而且",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l2"
+  },
+  {
+   "key": "cn-3-2::美观",
+   "w": "美观",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l2"
+  },
+  {
+   "key": "cn-3-2::体现",
+   "w": "体现",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l2"
+  },
+  {
+   "key": "cn-3-2::才干",
+   "w": "才干",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l2"
+  },
+  {
+   "key": "cn-3-2::宝贵",
+   "w": "宝贵",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l2"
+  },
+  {
+   "key": "cn-3-2::历史",
+   "w": "历史",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l2"
+  },
+  {
+   "key": "cn-3-2::文化",
+   "w": "文化",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l2"
+  },
+  {
+   "key": "cn-3-2::援助",
+   "w": "援助",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l3"
+  },
+  {
+   "key": "cn-3-2::投掷",
+   "w": "投掷",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l3"
+  },
+  {
+   "key": "cn-3-2::打捞",
+   "w": "打捞",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l3"
+  },
+  {
+   "key": "cn-3-2::拆分",
+   "w": "拆分",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l3"
+  },
+  {
+   "key": "cn-3-2::搅动",
+   "w": "搅动",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l3"
+  },
+  {
+   "key": "cn-3-2::拓展",
+   "w": "拓展",
+   "supp": false,
+   "unit": "u4",
+   "lesson": "u4-l3"
+  },
+  {
+   "key": "cn-3-2::胡萝卜",
+   "w": "胡萝卜",
+   "supp": false,
+   "unit": "u5",
+   "lesson": "u5-l1"
+  },
+  {
+   "key": "cn-3-2::胡子",
+   "w": "胡子",
+   "supp": false,
+   "unit": "u5",
+   "lesson": "u5-l1"
+  },
+  {
+   "key": "cn-3-2::发愁",
+   "w": "发愁",
+   "supp": false,
+   "unit": "u5",
+   "lesson": "u5-l1"
+  },
+  {
+   "key": "cn-3-2::浓密",
+   "w": "浓密",
+   "supp": false,
+   "unit": "u5",
+   "lesson": "u5-l1"
+  },
+  {
+   "key": "cn-3-2::面包",
+   "w": "面包",
+   "supp": false,
+   "unit": "u5",
+   "lesson": "u5-l1"
+  },
+  {
+   "key": "cn-3-2::完全",
+   "w": "完全",
+   "supp": false,
+   "unit": "u5",
+   "lesson": "u5-l1"
+  },
+  {
+   "key": "cn-3-2::结实",
+   "w": "结实",
+   "supp": false,
+   "unit": "u5",
+   "lesson": "u5-l1"
+  },
+  {
+   "key": "cn-3-2::确定",
+   "w": "确定",
+   "supp": false,
+   "unit": "u5",
+   "lesson": "u5-l1"
+  },
+  {
+   "key": "cn-3-2::足够",
+   "w": "足够",
+   "supp": false,
+   "unit": "u5",
+   "lesson": "u5-l1"
+  },
+  {
+   "key": "cn-3-2::确实",
+   "w": "确实",
+   "supp": false,
+   "unit": "u5",
+   "lesson": "u5-l1"
+  },
+  {
+   "key": "cn-3-2::希望",
+   "w": "希望",
+   "supp": false,
+   "unit": "u5",
+   "lesson": "u5-l2"
+  },
+  {
+   "key": "cn-3-2::形状",
+   "w": "形状",
+   "supp": false,
+   "unit": "u5",
+   "lesson": "u5-l2"
+  },
+  {
+   "key": "cn-3-2::喜欢",
+   "w": "喜欢",
+   "supp": false,
+   "unit": "u5",
+   "lesson": "u5-l2"
+  },
+  {
+   "key": "cn-3-2::担心",
+   "w": "担心",
+   "supp": false,
+   "unit": "u5",
+   "lesson": "u5-l2"
+  },
+  {
+   "key": "cn-3-2::容易",
+   "w": "容易",
+   "supp": false,
+   "unit": "u5",
+   "lesson": "u5-l2"
+  },
+  {
+   "key": "cn-3-2::丁零",
+   "w": "丁零",
+   "supp": false,
+   "unit": "u5",
+   "lesson": "u5-l2"
+  },
+  {
+   "key": "cn-3-2::失望",
+   "w": "失望",
+   "supp": false,
+   "unit": "u5",
+   "lesson": "u5-l2"
+  },
+  {
+   "key": "cn-3-2::巧克力",
+   "w": "巧克力",
+   "supp": false,
+   "unit": "u5",
+   "lesson": "u5-l2"
+  },
+  {
+   "key": "cn-3-2::香肠",
+   "w": "香肠",
+   "supp": false,
+   "unit": "u5",
+   "lesson": "u5-l2"
+  },
+  {
+   "key": "cn-3-2::花生",
+   "w": "花生",
+   "supp": false,
+   "unit": "u5",
+   "lesson": "u5-l2"
+  },
+  {
+   "key": "cn-3-2::牛奶",
+   "w": "牛奶",
+   "supp": false,
+   "unit": "u5",
+   "lesson": "u5-l2"
+  },
+  {
+   "key": "cn-3-2::互相",
+   "w": "互相",
+   "supp": false,
+   "unit": "u5",
+   "lesson": "u5-l2"
+  },
+  {
+   "key": "cn-3-2::想念",
+   "w": "想念",
+   "supp": false,
+   "unit": "u5",
+   "lesson": "u5-l2"
+  },
+  {
+   "key": "cn-3-2::饭菜",
+   "w": "饭菜",
+   "supp": false,
+   "unit": "u5",
+   "lesson": "u5-l2"
+  },
+  {
+   "key": "cn-3-2::可能",
+   "w": "可能",
+   "supp": false,
+   "unit": "u5",
+   "lesson": "u5-l2"
+  },
+  {
+   "key": "cn-3-2::麻烦",
+   "w": "麻烦",
+   "supp": false,
+   "unit": "u5",
+   "lesson": "u5-l2"
+  },
+  {
+   "key": "cn-3-2::眼睛",
+   "w": "眼睛",
+   "supp": false,
+   "unit": "u5",
+   "lesson": "u5-l2"
+  },
+  {
+   "key": "cn-3-2::秘密",
+   "w": "秘密",
+   "supp": false,
+   "unit": "u5",
+   "lesson": "u5-l2"
+  },
+  {
+   "key": "cn-3-2::童年",
+   "w": "童年",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l1"
+  },
+  {
+   "key": "cn-3-2::垂柳",
+   "w": "垂柳",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l1"
+  },
+  {
+   "key": "cn-3-2::平静",
+   "w": "平静",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l1"
+  },
+  {
+   "key": "cn-3-2::翅膀",
+   "w": "翅膀",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l1"
+  },
+  {
+   "key": "cn-3-2::戏耍",
+   "w": "戏耍",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l1"
+  },
+  {
+   "key": "cn-3-2::葫芦",
+   "w": "葫芦",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l1"
+  },
+  {
+   "key": "cn-3-2::松树",
+   "w": "松树",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l1"
+  },
+  {
+   "key": "cn-3-2::清爽",
+   "w": "清爽",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l1"
+  },
+  {
+   "key": "cn-3-2::泥土",
+   "w": "泥土",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l1"
+  },
+  {
+   "key": "cn-3-2::开放",
+   "w": "开放",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l1"
+  },
+  {
+   "key": "cn-3-2::肥皂泡",
+   "w": "肥皂泡",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l2"
+  },
+  {
+   "key": "cn-3-2::种类",
+   "w": "种类",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l2"
+  },
+  {
+   "key": "cn-3-2::其中",
+   "w": "其中",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l2"
+  },
+  {
+   "key": "cn-3-2::溶化",
+   "w": "溶化",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l2"
+  },
+  {
+   "key": "cn-3-2::网球",
+   "w": "网球",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l2"
+  },
+  {
+   "key": "cn-3-2::分裂",
+   "w": "分裂",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l2"
+  },
+  {
+   "key": "cn-3-2::形式",
+   "w": "形式",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l2"
+  },
+  {
+   "key": "cn-3-2::圆满",
+   "w": "圆满",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l2"
+  },
+  {
+   "key": "cn-3-2::夕阳",
+   "w": "夕阳",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l2"
+  },
+  {
+   "key": "cn-3-2::目送",
+   "w": "目送",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l2"
+  },
+  {
+   "key": "cn-3-2::骄傲",
+   "w": "骄傲",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l2"
+  },
+  {
+   "key": "cn-3-2::养病",
+   "w": "养病",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l3"
+  },
+  {
+   "key": "cn-3-2::粉红",
+   "w": "粉红",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l3"
+  },
+  {
+   "key": "cn-3-2::仰望",
+   "w": "仰望",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l3"
+  },
+  {
+   "key": "cn-3-2::或者",
+   "w": "或者",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l3"
+  },
+  {
+   "key": "cn-3-2::严寒",
+   "w": "严寒",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l3"
+  },
+  {
+   "key": "cn-3-2::本来",
+   "w": "本来",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l3"
+  },
+  {
+   "key": "cn-3-2::可惜",
+   "w": "可惜",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l3"
+  },
+  {
+   "key": "cn-3-2::肯定",
+   "w": "肯定",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l3"
+  },
+  {
+   "key": "cn-3-2::微笑",
+   "w": "微笑",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l3"
+  },
+  {
+   "key": "cn-3-2::诚实",
+   "w": "诚实",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-l3"
+  },
+  {
+   "key": "cn-3-2::旭日",
+   "w": "旭日",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-yard"
+  },
+  {
+   "key": "cn-3-2::岛屿",
+   "w": "岛屿",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-yard"
+  },
+  {
+   "key": "cn-3-2::海岸",
+   "w": "海岸",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-yard"
+  },
+  {
+   "key": "cn-3-2::浪花",
+   "w": "浪花",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-yard"
+  },
+  {
+   "key": "cn-3-2::军舰",
+   "w": "军舰",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-yard"
+  },
+  {
+   "key": "cn-3-2::铁锚",
+   "w": "铁锚",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-yard"
+  },
+  {
+   "key": "cn-3-2::瞭望",
+   "w": "瞭望",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-yard"
+  },
+  {
+   "key": "cn-3-2::巡航",
+   "w": "巡航",
+   "supp": false,
+   "unit": "u6",
+   "lesson": "u6-yard"
+  },
+  {
+   "key": "cn-3-2::火烧云",
+   "w": "火烧云",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l1"
+  },
+  {
+   "key": "cn-3-2::笑盈盈",
+   "w": "笑盈盈",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l1"
+  },
+  {
+   "key": "cn-3-2::乘凉",
+   "w": "乘凉",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l1"
+  },
+  {
+   "key": "cn-3-2::高寿",
+   "w": "高寿",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l1"
+  },
+  {
+   "key": "cn-3-2::红彤彤",
+   "w": "红彤彤",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l1"
+  },
+  {
+   "key": "cn-3-2::变化",
+   "w": "变化",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l1"
+  },
+  {
+   "key": "cn-3-2::金灿灿",
+   "w": "金灿灿",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l1"
+  },
+  {
+   "key": "cn-3-2::颜色",
+   "w": "颜色",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l1"
+  },
+  {
+   "key": "cn-3-2::似乎",
+   "w": "似乎",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l1"
+  },
+  {
+   "key": "cn-3-2::威武",
+   "w": "威武",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l1"
+  },
+  {
+   "key": "cn-3-2::镇静",
+   "w": "镇静",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l1"
+  },
+  {
+   "key": "cn-3-2::其实",
+   "w": "其实",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l1"
+  },
+  {
+   "key": "cn-3-2::沉静",
+   "w": "沉静",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l1"
+  },
+  {
+   "key": "cn-3-2::偏偏",
+   "w": "偏偏",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l1"
+  },
+  {
+   "key": "cn-3-2::等待",
+   "w": "等待",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l1"
+  },
+  {
+   "key": "cn-3-2::爱好",
+   "w": "爱好",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l1"
+  },
+  {
+   "key": "cn-3-2::来临",
+   "w": "来临",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l2"
+  },
+  {
+   "key": "cn-3-2::沉闷",
+   "w": "沉闷",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l2"
+  },
+  {
+   "key": "cn-3-2::奇形怪状",
+   "w": "奇形怪状",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l2"
+  },
+  {
+   "key": "cn-3-2::昏暗",
+   "w": "昏暗",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l2"
+  },
+  {
+   "key": "cn-3-2::轻微",
+   "w": "轻微",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l2"
+  },
+  {
+   "key": "cn-3-2::情况",
+   "w": "情况",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l2"
+  },
+  {
+   "key": "cn-3-2::动静",
+   "w": "动静",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l2"
+  },
+  {
+   "key": "cn-3-2::赶路",
+   "w": "赶路",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l2"
+  },
+  {
+   "key": "cn-3-2::抖动",
+   "w": "抖动",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l2"
+  },
+  {
+   "key": "cn-3-2::树梢",
+   "w": "树梢",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l2"
+  },
+  {
+   "key": "cn-3-2::乱蓬蓬",
+   "w": "乱蓬蓬",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l2"
+  },
+  {
+   "key": "cn-3-2::轰隆隆",
+   "w": "轰隆隆",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l2"
+  },
+  {
+   "key": "cn-3-2::奇妙",
+   "w": "奇妙",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l3"
+  },
+  {
+   "key": "cn-3-2::生命",
+   "w": "生命",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l3"
+  },
+  {
+   "key": "cn-3-2::呈现",
+   "w": "呈现",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l3"
+  },
+  {
+   "key": "cn-3-2::变幻",
+   "w": "变幻",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l3"
+  },
+  {
+   "key": "cn-3-2::圆润",
+   "w": "圆润",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l3"
+  },
+  {
+   "key": "cn-3-2::李子",
+   "w": "李子",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l3"
+  },
+  {
+   "key": "cn-3-2::夏日",
+   "w": "夏日",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l3"
+  },
+  {
+   "key": "cn-3-2::感叹",
+   "w": "感叹",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l3"
+  },
+  {
+   "key": "cn-3-2::光辉",
+   "w": "光辉",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l3"
+  },
+  {
+   "key": "cn-3-2::神奇",
+   "w": "神奇",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l3"
+  },
+  {
+   "key": "cn-3-2::光芒",
+   "w": "光芒",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l3"
+  },
+  {
+   "key": "cn-3-2::建造",
+   "w": "建造",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l3"
+  },
+  {
+   "key": "cn-3-2::冰柱",
+   "w": "冰柱",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l3"
+  },
+  {
+   "key": "cn-3-2::锋利",
+   "w": "锋利",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l3"
+  },
+  {
+   "key": "cn-3-2::刀剑",
+   "w": "刀剑",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l3"
+  },
+  {
+   "key": "cn-3-2::融化",
+   "w": "融化",
+   "supp": false,
+   "unit": "u7",
+   "lesson": "u7-l3"
+  },
+  {
+   "key": "cn-3-2::性子",
+   "w": "性子",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-l1"
+  },
+  {
+   "key": "cn-3-2::顾客",
+   "w": "顾客",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-l1"
+  },
+  {
+   "key": "cn-3-2::笑话",
+   "w": "笑话",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-l1"
+  },
+  {
+   "key": "cn-3-2::大方",
+   "w": "大方",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-l1"
+  },
+  {
+   "key": "cn-3-2::夸奖",
+   "w": "夸奖",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-l1"
+  },
+  {
+   "key": "cn-3-2::承认",
+   "w": "承认",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-l1"
+  },
+  {
+   "key": "cn-3-2::提前",
+   "w": "提前",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-l1"
+  },
+  {
+   "key": "cn-3-2::服务",
+   "w": "服务",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-l1"
+  },
+  {
+   "key": "cn-3-2::满意",
+   "w": "满意",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-l1"
+  },
+  {
+   "key": "cn-3-2::袖子",
+   "w": "袖子",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-l1"
+  },
+  {
+   "key": "cn-3-2::衬衫",
+   "w": "衬衫",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-l1"
+  },
+  {
+   "key": "cn-3-2::负责",
+   "w": "负责",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-l1"
+  },
+  {
+   "key": "cn-3-2::名声",
+   "w": "名声",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-l1"
+  },
+  {
+   "key": "cn-3-2::泄气",
+   "w": "泄气",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-l1"
+  },
+  {
+   "key": "cn-3-2::放心",
+   "w": "放心",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-l1"
+  },
+  {
+   "key": "cn-3-2::手艺",
+   "w": "手艺",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-l1"
+  },
+  {
+   "key": "cn-3-2::感动",
+   "w": "感动",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-l1"
+  },
+  {
+   "key": "cn-3-2::恼怒",
+   "w": "恼怒",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-l1"
+  },
+  {
+   "key": "cn-3-2::莫非",
+   "w": "莫非",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-l2"
+  },
+  {
+   "key": "cn-3-2::厉害",
+   "w": "厉害",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-l2"
+  },
+  {
+   "key": "cn-3-2::走南闯北",
+   "w": "走南闯北",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-l2"
+  },
+  {
+   "key": "cn-3-2::听说",
+   "w": "听说",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-l2"
+  },
+  {
+   "key": "cn-3-2::发抖",
+   "w": "发抖",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-l2"
+  },
+  {
+   "key": "cn-3-2::害怕",
+   "w": "害怕",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-l2"
+  },
+  {
+   "key": "cn-3-2::松手",
+   "w": "松手",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-l2"
+  },
+  {
+   "key": "cn-3-2::骨头",
+   "w": "骨头",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-l2"
+  },
+  {
+   "key": "cn-3-2::逃命",
+   "w": "逃命",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-l2"
+  },
+  {
+   "key": "cn-3-2::甘心",
+   "w": "甘心",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-l2"
+  },
+  {
+   "key": "cn-3-2::逃跑",
+   "w": "逃跑",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-l2"
+  },
+  {
+   "key": "cn-3-2::呼吸",
+   "w": "呼吸",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-yard"
+  },
+  {
+   "key": "cn-3-2::咳嗽",
+   "w": "咳嗽",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-yard"
+  },
+  {
+   "key": "cn-3-2::唠叨",
+   "w": "唠叨",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-yard"
+  },
+  {
+   "key": "cn-3-2::吆喝",
+   "w": "吆喝",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-yard"
+  },
+  {
+   "key": "cn-3-2::诉说",
+   "w": "诉说",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-yard"
+  },
+  {
+   "key": "cn-3-2::讽刺",
+   "w": "讽刺",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-yard"
+  },
+  {
+   "key": "cn-3-2::告诫",
+   "w": "告诫",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-yard"
+  },
+  {
+   "key": "cn-3-2::辩论",
+   "w": "辩论",
+   "supp": false,
+   "unit": "u8",
+   "lesson": "u8-yard"
+  }
+ ]
+}
