@@ -21,3 +21,6 @@ Thumbs.db
 # Env / Secrets
 .env
 *.log
+
+# Pre-synthesized audio (large binaries; use `git add -f data/audio/` to include)
+data/audio/**/*.mp3

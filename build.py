@@ -19,6 +19,8 @@ OUT_PATH = ROOT / "index.html"
 
 CN_NUM = "一二三四五六"
 PLACEHOLDER = "/*__CN_DATA__*/"
+AUDIO_PLACEHOLDER = "/*__CN_AUDIO__*/"
+AUDIO_DIR = DATA / "audio"
 
 
 def build_catalog(available: set[str]) -> list[dict]:
@@ -150,15 +152,34 @@ def main():
         "details": public_details,
     }
     data_js = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+
+    # 扫描预合成音频
+    prebuilt: dict[str, dict[str, str]] = {}
+    if AUDIO_DIR.exists():
+        for book_manifest in AUDIO_DIR.glob("*/manifest.json"):
+            try:
+                m = json.loads(book_manifest.read_text(encoding="utf-8"))
+            except Exception:  # noqa: BLE001
+                continue
+            bid = m.get("book_id") or book_manifest.parent.name
+            words_map = m.get("words") or {}
+            # manifest 里存的是 {word: filename}，前端需要 {word: 路径}
+            prebuilt[bid] = {
+                w: f"data/audio/{bid}/{fn}" for w, fn in words_map.items()
+            }
+    audio_js = json.dumps(prebuilt, ensure_ascii=False, separators=(",", ":"))
+
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
     if PLACEHOLDER not in template:
         fail([f"template.html 缺少注入占位符 {PLACEHOLDER}"])
-    html = template.replace(PLACEHOLDER, data_js)
+    html = template.replace(PLACEHOLDER, data_js).replace(AUDIO_PLACEHOLDER, audio_js)
     OUT_PATH.write_text(html, encoding="utf-8")
 
     total_words = sum(len({x["key"] for x in b["words"]}) for b in books.values())
+    prebuilt_count = sum(len(v) for v in prebuilt.values())
     print(f"built: {OUT_PATH}")
     print(f"books: {len(books)} ({', '.join(sorted(books))}), unique words: {total_words}, details: {len(public_details)}")
+    print(f"prebuilt audio: {len(prebuilt)} books, {prebuilt_count} words total")
     print(f"index.html size: {OUT_PATH.stat().st_size / 1024:.1f} KB")
 
 

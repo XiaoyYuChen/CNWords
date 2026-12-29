@@ -445,7 +445,7 @@
       <label><span>每遍间隔（秒）</span>
         <input type="number" id="dGap" min="1" max="60" step="1" value="5"></label>
       <label><span><input type="checkbox" id="dShuffle"> 乱序播放</span></label>
-      <p style="color:var(--muted);font-size:12px;margin-top:8px">提示：音频通过在线 TTS 播放（需联网）。点击下方"开始"即进入听写模式。</p>
+      <p style="color:var(--muted);font-size:12px;margin-top:8px">提示：每词会连续播放设定遍数后再换下一个。三年级上下册已用 Tina老师 2.0 慢速合成，其他册走有道在线 TTS。</p>
     </div>
     <div class="modal-footer">
       <button data-close="dictateModal">取消</button>
@@ -510,6 +510,7 @@
 
 <script>
 const CN_DATA = /*__CN_DATA__*/;
+const PREBUILT_AUDIO = /*__CN_AUDIO__*/;
 </script>
 <script>
 'use strict';
@@ -546,12 +547,23 @@ function toast(msg, ms=1800) {
   const t = $('#toast'); t.textContent = msg; t.classList.add('on');
   clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), ms);
 }
-function playWord(w) {
+function playWord(w, bookId) {
   if (!w) return;
   try {
-    if (state._lastAudio) { state._lastAudio.pause(); state._lastAudio.src = ''; }
-    const url = `https://dict.youdao.com/dictvoice?le=zh&audio=${encodeURIComponent(w)}`;
+    if (state._lastAudio) { state._lastAudio.pause(); state._lastAudio.src = ''; state._lastAudio = null; }
+    let url = null;
+    const bid = bookId || state.currentBookId;
+    if (bid && PREBUILT_AUDIO && PREBUILT_AUDIO[bid] && PREBUILT_AUDIO[bid][w]) {
+      url = PREBUILT_AUDIO[bid][w];
+    } else {
+      url = `https://dict.youdao.com/dictvoice?le=zh&audio=${encodeURIComponent(w)}`;
+    }
     const a = new Audio(url);
+    a.preload = 'auto';
+    a.onerror = () => {
+      try { a.pause(); a.src = ''; } catch (_) {}
+      toast('语音播放失败，请检查网络');
+    };
     state._lastAudio = a;
     a.play().catch(() => toast('语音播放失败，请检查网络'));
   } catch (e) { toast('播放异常'); }
@@ -773,7 +785,7 @@ function renderWords() {
       });
       $$('.actions .act', chip).forEach(s => s.addEventListener('click', e => {
         e.stopPropagation();
-        if (s.classList.contains('play')) playWord(s.dataset.w);
+        if (s.classList.contains('play')) playWord(s.dataset.w, state.currentBookId);
         else if (s.classList.contains('info') || s.classList.contains('wrong')) openDetail(s.dataset.key);
         else if (s.classList.contains('remove')) {
           const wb = loadWrong(); delete wb[chip.dataset.key]; saveWrong(wb); updateWrongCount();
@@ -866,7 +878,7 @@ function renderWords() {
     });
     $$('.actions .act', chip).forEach(s => s.addEventListener('click', e => {
       e.stopPropagation();
-      if (s.classList.contains('play')) playWord(s.dataset.w);
+      if (s.classList.contains('play')) playWord(s.dataset.w, state.currentBookId);
       else if (s.classList.contains('info') || s.classList.contains('wrong')) openDetail(s.dataset.key);
       else if (s.classList.contains('remove')) {
         const wb = loadWrong(); delete wb[chip.dataset.key]; saveWrong(wb); updateWrongCount(); renderWords(); toast('已从错题本移除');
@@ -1003,7 +1015,8 @@ function startDictate() {
   runDictate();
 }
 async function runDictate() {
-  const snapshot = getSelectedWordsAllBooks().map(x => x.word);
+  const selected = getSelectedWordsAllBooks();
+  const snapshot = selected.map(x => ({ bookId: x.bookId, word: x.word }));
   if (snapshot.length === 0) { toast('没有可听写的词'); return; }
   state._dictateCancel = false;
   const gapMs = Math.max(300, state.dictGapSec * 1000);
@@ -1012,29 +1025,28 @@ async function runDictate() {
   let played = 0;
   const progress = $('#dictateProgress');
   const replay = $('#dictateReplay');
-  $('#dictateMeta').textContent = `听写 · 共 ${snapshot.length} 词 × ${repeat} 遍`;
+  $('#dictateMeta').textContent = `听写 · 共 ${snapshot.length} 词 × 每词 ${repeat} 遍`;
   $('#dictatingModal').classList.add('on');
 
-  // 乱序选项
   let currentList = snapshot.slice();
   if (state.dictShuffle) currentList = shuffle(currentList);
 
   replay.style.display = 'none';
 
-  for (let r = 0; r < repeat; r++) {
-    for (let i = 0; i < currentList.length; i++) {
+  for (let i = 0; i < currentList.length; i++) {
+    const item = currentList[i];
+    for (let r = 0; r < repeat; r++) {
       if (state._dictateCancel) { finishDictate(); return; }
-      const w = currentList[i];
       played++;
+      const w = item.word;
       progress.innerHTML = `
-        <div class="meta">第 ${r+1} 遍 / ${repeat} 遍 · ${i+1}/${currentList.length}</div>
-        <div class="cur-word">${w.w}</div>
-        <div class="meta">${w.py}</div>
+        <div class="meta">第 ${i+1}/${currentList.length} 词 · 第 ${r+1}/${repeat} 遍</div>
         <div class="remaining">进度 ${played}/${total}</div>
       `;
-      playWord(w.w);
+      playWord(w.w, item.bookId);
       replay.style.display = 'inline-block';
       replay.dataset.word = w.w;
+      replay.dataset.bookId = item.bookId;
       await sleep(gapMs);
     }
   }
@@ -1062,7 +1074,8 @@ function shuffle(arr) {
 }
 function onDictateReplay() {
   const w = $('#dictateReplay').dataset.word;
-  if (w) playWord(w);
+  const bid = $('#dictateReplay').dataset.bookId;
+  if (w) playWord(w, bid);
 }
 function stopDictate() { state._dictateCancel = true; finishDictate(); }
 
@@ -1362,7 +1375,7 @@ function openDetail(key) {
     ${detail.source ? `<div style="color:var(--muted);font-size:11px;text-align:right;margin-top:10px">${detail.source}</div>` : ''}
   `;
   $('#detailModal').classList.add('on');
-  $('#dPlay').onclick = () => playWord(w.w);
+  $('#dPlay').onclick = () => playWord(w.w, state.currentBookId);
   $('#dWrong').onclick = () => { toggleWrong(w); openDetail(key); };
 }
 
