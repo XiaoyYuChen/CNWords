@@ -49,6 +49,10 @@
     flex-shrink: 1; min-width: 0; max-width: 180px;
   }
   #menuBtn { display: none; font-size: 20px; padding: 2px 8px; }
+  header .ext-links { display: flex; gap: 10px; flex-shrink: 0; }
+  header .ext-links a { font-size: 13px; color: var(--accent); text-decoration: none; white-space: nowrap; }
+  header .ext-links a:hover { text-decoration: underline; }
+  .sb-links { display: none; }
 
   /* Layout */
   .layout { display: flex; min-height: calc(100vh - 52px); }
@@ -355,6 +359,10 @@
     header { padding: 8px 10px; gap: 6px; flex-wrap: nowrap; }
     header h1 { font-size: 14px; }
     header select { max-width: 120px; padding: 5px 6px; font-size: 13px; }
+    header .ext-links { display: none; }
+    .sb-links { display: flex; flex-direction: column; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+    .sb-links span { color: var(--muted); font-size: 12px; }
+    .sb-links a { color: var(--accent); font-size: 13px; text-decoration: none; }
 
   }
 
@@ -389,6 +397,10 @@
   <button id="menuBtn" class="icon" title="导航">☰</button>
   <h1>小学语文听词</h1>
   <div class="grow"></div>
+  <nav class="ext-links" aria-label="相关工具">
+    <a href="https://xiaoyyuchen.github.io/EbbWords/" target="_blank" rel="noopener noreferrer">英语单词 · 艾宾浩斯</a>
+    <a href="https://xiaoyyuchen.github.io/DailyMathDrill/" target="_blank" rel="noopener noreferrer">数学每日一练</a>
+  </nav>
   <select id="gradeSelect"><option value="">选择年级...</option></select>
 </header>
 
@@ -398,6 +410,11 @@
       <span>单元 / 课文</span>
       <button id="sbSelectAll" title="全选所有单元">全选</button>
       <button id="sbClearAll" title="清空所有选择">清空</button>
+    </div>
+    <div class="sb-links" aria-label="相关工具">
+      <span>相关工具</span>
+      <a href="https://xiaoyyuchen.github.io/EbbWords/" target="_blank" rel="noopener noreferrer">英语单词 · 艾宾浩斯 ↗</a>
+      <a href="https://xiaoyyuchen.github.io/DailyMathDrill/" target="_blank" rel="noopener noreferrer">数学每日一练 ↗</a>
     </div>
     <div class="tree" id="tree"></div>
   </aside>
